@@ -1,0 +1,20 @@
+Add-Type -AssemblyName System.Drawing
+$bitmap = New-Object System.Drawing.Bitmap 256, 256
+$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$graphics.Clear([System.Drawing.Color]::FromArgb(37, 99, 235))
+$white = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
+$blue = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(37, 99, 235))
+$graphics.FillRectangle($white, 66, 48, 124, 160)
+$graphics.FillRectangle($blue, 86, 78, 84, 13)
+$graphics.FillRectangle($blue, 86, 110, 84, 13)
+$graphics.FillRectangle($blue, 86, 142, 50, 13)
+$graphics.FillRectangle($blue, 145, 142, 25, 34)
+$handle = $bitmap.GetHicon()
+$icon = [System.Drawing.Icon]::FromHandle($handle)
+$stream = [System.IO.File]::Create((Join-Path $PSScriptRoot '..\src\assets\icon.ico'))
+$icon.Save($stream)
+$stream.Close()
+$graphics.Dispose()
+$bitmap.Dispose()
+$icon.Dispose()

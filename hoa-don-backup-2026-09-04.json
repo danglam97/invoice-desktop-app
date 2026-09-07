@@ -1,0 +1,3385 @@
+{
+  "version": 2,
+  "demoInitialized": true,
+  "settings": {
+    "allowRegistration": true
+  },
+  "users": [
+    {
+      "id": "USR000001",
+      "username": "lamdd",
+      "fullName": "Đỗ Đâng Lâm",
+      "passwordHash": "$2b$12$z3iNjk2CVahP.6X6BGU9D.JN6Uuq6ZwGpIdSaCN2SKniW.vOq0QJC",
+      "roleId": "ROLE_SUPER_ADMIN",
+      "isActive": true,
+      "createdAt": "2026-09-04T01:40:59.476Z",
+      "updatedAt": "2026-09-04T01:40:59.476Z",
+      "lastLoginAt": "2026-09-04T03:58:11.584Z"
+    },
+    {
+      "id": "USR000002",
+      "username": "admin",
+      "fullName": "Admin",
+      "passwordHash": "$2b$12$QaZH1ZMPm49Bk0Fchesi5ushf7Ly8DcpDvf7LfkKo6mhTqBAHlGpy",
+      "roleId": "ROLE_USER",
+      "isActive": true,
+      "createdAt": "2026-09-04T01:43:55.413Z",
+      "updatedAt": "2026-09-04T02:36:36.125Z",
+      "lastLoginAt": "2026-09-04T03:35:10.574Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ROLE_SUPER_ADMIN",
+      "name": "super_admin",
+      "label": "Super Admin",
+      "description": "Toàn quyền hệ thống",
+      "permissions": [],
+      "isSystem": true,
+      "createdAt": "2026-09-04T01:40:25.992Z",
+      "updatedAt": "2026-09-04T01:40:25.992Z"
+    },
+    {
+      "id": "ROLE_MANAGER",
+      "name": "manager",
+      "label": "Quản lý",
+      "description": "Quản lý hóa đơn, doanh thu và xuất backup",
+      "permissions": [
+        "dashboard.view",
+        "dashboard.view_today_revenue",
+        "dashboard.view_month_revenue",
+        "dashboard.view_quarter_revenue",
+        "dashboard.view_year_revenue",
+        "dashboard.view_chart",
+        "dashboard.view_recent_invoices",
+        "invoice.view",
+        "invoice.create",
+        "invoice.update",
+        "invoice.delete",
+        "invoice.print",
+        "revenue.view",
+        "revenue.view_day",
+        "revenue.view_month",
+        "revenue.view_quarter",
+        "revenue.view_year",
+        "backup.view",
+        "backup.export",
+        "profile.view",
+        "profile.update",
+        "profile.change_password"
+      ],
+      "isSystem": true,
+      "createdAt": "2026-09-04T01:40:25.992Z",
+      "updatedAt": "2026-09-04T01:40:25.992Z"
+    },
+    {
+      "id": "ROLE_USER",
+      "name": "user",
+      "label": "Nhân viên",
+      "description": "Tạo, sửa, xem và in hóa đơn",
+      "permissions": [
+        "dashboard.view",
+        "dashboard.view_today_revenue",
+        "dashboard.view_month_revenue",
+        "dashboard.view_quarter_revenue",
+        "dashboard.view_year_revenue",
+        "dashboard.view_chart",
+        "dashboard.view_recent_invoices",
+        "invoice.view",
+        "invoice.create",
+        "invoice.update",
+        "invoice.print",
+        "profile.view",
+        "profile.update",
+        "profile.change_password"
+      ],
+      "isSystem": true,
+      "createdAt": "2026-09-04T01:40:25.992Z",
+      "updatedAt": "2026-09-04T01:46:25.190Z"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "HD000001",
+      "createdAt": "2026-01-01T03:10:00.000Z",
+      "updatedAt": "2026-01-01T03:10:00.000Z",
+      "note": "Phạm Minh Đức",
+      "items": [
+        {
+          "id": "ITEM000001",
+          "name": "Bàn họp",
+          "quantity": 4,
+          "price": 4550000,
+          "total": 18200000
+        },
+        {
+          "id": "ITEM000002",
+          "name": "Ghế ăn",
+          "quantity": 6,
+          "price": 550000,
+          "total": 3300000
+        },
+        {
+          "id": "ITEM000003",
+          "name": "Tủ bếp",
+          "quantity": 8,
+          "price": 5650000,
+          "total": 45200000
+        }
+      ],
+      "total": 66700000
+    },
+    {
+      "id": "HD000002",
+      "createdAt": "2026-01-03T05:20:00.000Z",
+      "updatedAt": "2026-01-03T05:20:00.000Z",
+      "note": "Công ty Hoàng Gia",
+      "items": [
+        {
+          "id": "ITEM000004",
+          "name": "Tủ quần áo",
+          "quantity": 7,
+          "price": 5600000,
+          "total": 39200000
+        },
+        {
+          "id": "ITEM000005",
+          "name": "Kệ tivi",
+          "quantity": 9,
+          "price": 2350000,
+          "total": 21150000
+        },
+        {
+          "id": "ITEM000006",
+          "name": "Kệ sách",
+          "quantity": 1,
+          "price": 850000,
+          "total": 850000
+        },
+        {
+          "id": "ITEM000007",
+          "name": "Bàn họp",
+          "quantity": 3,
+          "price": 4550000,
+          "total": 13650000
+        },
+        {
+          "id": "ITEM000008",
+          "name": "Ghế ăn",
+          "quantity": 5,
+          "price": 550000,
+          "total": 2750000
+        }
+      ],
+      "total": 77600000
+    },
+    {
+      "id": "HD000003",
+      "createdAt": "2026-01-05T07:30:00.000Z",
+      "updatedAt": "2026-01-05T07:30:00.000Z",
+      "note": "Nguyễn Văn An",
+      "items": [
+        {
+          "id": "ITEM000009",
+          "name": "Giường ngủ",
+          "quantity": 10,
+          "price": 7650000,
+          "total": 76500000
+        },
+        {
+          "id": "ITEM000010",
+          "name": "Bàn học",
+          "quantity": 2,
+          "price": 1500000,
+          "total": 3000000
+        }
+      ],
+      "total": 79500000
+    },
+    {
+      "id": "HD000004",
+      "createdAt": "2026-01-08T09:40:00.000Z",
+      "updatedAt": "2026-01-08T09:40:00.000Z",
+      "note": "Phạm Minh Đức",
+      "items": [
+        {
+          "id": "ITEM000011",
+          "name": "Bàn trà",
+          "quantity": 3,
+          "price": 1800000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000012",
+          "name": "Tủ giày",
+          "quantity": 5,
+          "price": 2250000,
+          "total": 11250000
+        },
+        {
+          "id": "ITEM000013",
+          "name": "Ghế họp",
+          "quantity": 7,
+          "price": 750000,
+          "total": 5250000
+        },
+        {
+          "id": "ITEM000014",
+          "name": "Giường ngủ",
+          "quantity": 9,
+          "price": 7650000,
+          "total": 68850000
+        }
+      ],
+      "total": 90750000
+    },
+    {
+      "id": "HD000005",
+      "createdAt": "2026-01-10T01:50:00.000Z",
+      "updatedAt": "2026-01-10T01:50:00.000Z",
+      "note": "Vũ Văn Nam",
+      "items": [
+        {
+          "id": "ITEM000015",
+          "name": "Ghế xoay",
+          "quantity": 6,
+          "price": 1250000,
+          "total": 7500000
+        }
+      ],
+      "total": 7500000
+    },
+    {
+      "id": "HD000006",
+      "createdAt": "2026-01-13T03:00:00.000Z",
+      "updatedAt": "2026-01-13T03:00:00.000Z",
+      "note": "Công ty Đông Á",
+      "items": [
+        {
+          "id": "ITEM000016",
+          "name": "Bàn làm việc",
+          "quantity": 9,
+          "price": 1900000,
+          "total": 17100000
+        },
+        {
+          "id": "ITEM000017",
+          "name": "Kệ trang trí",
+          "quantity": 1,
+          "price": 1350000,
+          "total": 1350000
+        },
+        {
+          "id": "ITEM000018",
+          "name": "Tủ đầu giường",
+          "quantity": 3,
+          "price": 1500000,
+          "total": 4500000
+        }
+      ],
+      "total": 22950000
+    },
+    {
+      "id": "HD000007",
+      "createdAt": "2026-01-15T05:10:00.000Z",
+      "updatedAt": "2026-01-15T05:10:00.000Z",
+      "note": "Phạm Thị Lan",
+      "items": [
+        {
+          "id": "ITEM000019",
+          "name": "Bàn họp",
+          "quantity": 2,
+          "price": 4650000,
+          "total": 9300000
+        },
+        {
+          "id": "ITEM000020",
+          "name": "Ghế ăn",
+          "quantity": 4,
+          "price": 450000,
+          "total": 1800000
+        },
+        {
+          "id": "ITEM000021",
+          "name": "Tủ bếp",
+          "quantity": 6,
+          "price": 5550000,
+          "total": 33300000
+        },
+        {
+          "id": "ITEM000022",
+          "name": "Bàn làm việc",
+          "quantity": 8,
+          "price": 1900000,
+          "total": 15200000
+        },
+        {
+          "id": "ITEM000023",
+          "name": "Kệ trang trí",
+          "quantity": 10,
+          "price": 1350000,
+          "total": 13500000
+        }
+      ],
+      "total": 73100000
+    },
+    {
+      "id": "HD000008",
+      "createdAt": "2026-01-18T07:20:00.000Z",
+      "updatedAt": "2026-01-18T07:20:00.000Z",
+      "note": "Vũ Văn Nam",
+      "items": [
+        {
+          "id": "ITEM000024",
+          "name": "Tủ quần áo",
+          "quantity": 5,
+          "price": 5500000,
+          "total": 27500000
+        },
+        {
+          "id": "ITEM000025",
+          "name": "Kệ tivi",
+          "quantity": 7,
+          "price": 2250000,
+          "total": 15750000
+        }
+      ],
+      "total": 43250000
+    },
+    {
+      "id": "HD000009",
+      "createdAt": "2026-01-20T09:30:00.000Z",
+      "updatedAt": "2026-01-20T09:30:00.000Z",
+      "note": "Công ty Đông Á",
+      "items": [
+        {
+          "id": "ITEM000026",
+          "name": "Giường ngủ",
+          "quantity": 8,
+          "price": 7550000,
+          "total": 60400000
+        },
+        {
+          "id": "ITEM000027",
+          "name": "Bàn học",
+          "quantity": 10,
+          "price": 1600000,
+          "total": 16000000
+        },
+        {
+          "id": "ITEM000028",
+          "name": "Ghế văn phòng",
+          "quantity": 2,
+          "price": 1000000,
+          "total": 2000000
+        },
+        {
+          "id": "ITEM000029",
+          "name": "Tủ quần áo",
+          "quantity": 4,
+          "price": 5500000,
+          "total": 22000000
+        }
+      ],
+      "total": 100400000
+    },
+    {
+      "id": "HD000010",
+      "createdAt": "2026-01-23T01:40:00.000Z",
+      "updatedAt": "2026-01-23T01:40:00.000Z",
+      "note": "Công ty Đại Việt",
+      "items": [
+        {
+          "id": "ITEM000030",
+          "name": "Bàn trà",
+          "quantity": 1,
+          "price": 1900000,
+          "total": 1900000
+        }
+      ],
+      "total": 1900000
+    },
+    {
+      "id": "HD000011",
+      "createdAt": "2026-01-25T03:50:00.000Z",
+      "updatedAt": "2026-01-25T03:50:00.000Z",
+      "note": "Nguyễn Đức Anh",
+      "items": [
+        {
+          "id": "ITEM000031",
+          "name": "Ghế xoay",
+          "quantity": 4,
+          "price": 1350000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000032",
+          "name": "Tủ tài liệu",
+          "quantity": 6,
+          "price": 2500000,
+          "total": 15000000
+        },
+        {
+          "id": "ITEM000033",
+          "name": "Bàn ăn",
+          "quantity": 8,
+          "price": 3250000,
+          "total": 26000000
+        }
+      ],
+      "total": 46400000
+    },
+    {
+      "id": "HD000012",
+      "createdAt": "2026-01-28T05:00:00.000Z",
+      "updatedAt": "2026-01-28T05:00:00.000Z",
+      "note": "Công ty Minh Phát",
+      "items": [
+        {
+          "id": "ITEM000034",
+          "name": "Bàn làm việc",
+          "quantity": 7,
+          "price": 1800000,
+          "total": 12600000
+        },
+        {
+          "id": "ITEM000035",
+          "name": "Kệ trang trí",
+          "quantity": 9,
+          "price": 1250000,
+          "total": 11250000
+        },
+        {
+          "id": "ITEM000036",
+          "name": "Tủ đầu giường",
+          "quantity": 1,
+          "price": 1600000,
+          "total": 1600000
+        },
+        {
+          "id": "ITEM000037",
+          "name": "Ghế xoay",
+          "quantity": 3,
+          "price": 1350000,
+          "total": 4050000
+        },
+        {
+          "id": "ITEM000038",
+          "name": "Tủ tài liệu",
+          "quantity": 5,
+          "price": 2500000,
+          "total": 12500000
+        }
+      ],
+      "total": 42000000
+    },
+    {
+      "id": "HD000013",
+      "createdAt": "2026-01-30T07:10:00.000Z",
+      "updatedAt": "2026-01-30T07:10:00.000Z",
+      "note": "Công ty Đại Việt",
+      "items": [
+        {
+          "id": "ITEM000039",
+          "name": "Bàn họp",
+          "quantity": 10,
+          "price": 4550000,
+          "total": 45500000
+        },
+        {
+          "id": "ITEM000040",
+          "name": "Ghế ăn",
+          "quantity": 2,
+          "price": 550000,
+          "total": 1100000
+        }
+      ],
+      "total": 46600000
+    },
+    {
+      "id": "HD000014",
+      "createdAt": "2026-02-02T09:20:00.000Z",
+      "updatedAt": "2026-02-02T09:20:00.000Z",
+      "note": "Nguyễn Đức Anh",
+      "items": [
+        {
+          "id": "ITEM000041",
+          "name": "Tủ quần áo",
+          "quantity": 3,
+          "price": 5600000,
+          "total": 16800000
+        },
+        {
+          "id": "ITEM000042",
+          "name": "Kệ tivi",
+          "quantity": 5,
+          "price": 2350000,
+          "total": 11750000
+        },
+        {
+          "id": "ITEM000043",
+          "name": "Kệ sách",
+          "quantity": 7,
+          "price": 850000,
+          "total": 5950000
+        },
+        {
+          "id": "ITEM000044",
+          "name": "Bàn họp",
+          "quantity": 9,
+          "price": 4550000,
+          "total": 40950000
+        }
+      ],
+      "total": 75450000
+    },
+    {
+      "id": "HD000015",
+      "createdAt": "2026-02-04T01:30:00.000Z",
+      "updatedAt": "2026-02-04T01:30:00.000Z",
+      "note": "Nguyễn Thị Hạnh",
+      "items": [
+        {
+          "id": "ITEM000045",
+          "name": "Giường ngủ",
+          "quantity": 6,
+          "price": 7650000,
+          "total": 45900000
+        }
+      ],
+      "total": 45900000
+    },
+    {
+      "id": "HD000016",
+      "createdAt": "2026-02-07T03:40:00.000Z",
+      "updatedAt": "2026-02-07T03:40:00.000Z",
+      "note": "Cửa hàng Minh Anh",
+      "items": [
+        {
+          "id": "ITEM000046",
+          "name": "Bàn trà",
+          "quantity": 9,
+          "price": 1800000,
+          "total": 16200000
+        },
+        {
+          "id": "ITEM000047",
+          "name": "Tủ giày",
+          "quantity": 1,
+          "price": 2250000,
+          "total": 2250000
+        },
+        {
+          "id": "ITEM000048",
+          "name": "Ghế họp",
+          "quantity": 3,
+          "price": 750000,
+          "total": 2250000
+        }
+      ],
+      "total": 20700000
+    },
+    {
+      "id": "HD000017",
+      "createdAt": "2026-02-09T05:50:00.000Z",
+      "updatedAt": "2026-02-09T05:50:00.000Z",
+      "note": "Trần Thị Hương",
+      "items": [
+        {
+          "id": "ITEM000049",
+          "name": "Ghế xoay",
+          "quantity": 2,
+          "price": 1250000,
+          "total": 2500000
+        },
+        {
+          "id": "ITEM000050",
+          "name": "Tủ tài liệu",
+          "quantity": 4,
+          "price": 2600000,
+          "total": 10400000
+        },
+        {
+          "id": "ITEM000051",
+          "name": "Bàn ăn",
+          "quantity": 6,
+          "price": 3350000,
+          "total": 20100000
+        },
+        {
+          "id": "ITEM000052",
+          "name": "Bàn trà",
+          "quantity": 8,
+          "price": 1800000,
+          "total": 14400000
+        },
+        {
+          "id": "ITEM000053",
+          "name": "Tủ giày",
+          "quantity": 10,
+          "price": 2250000,
+          "total": 22500000
+        }
+      ],
+      "total": 69900000
+    },
+    {
+      "id": "HD000018",
+      "createdAt": "2026-02-12T07:00:00.000Z",
+      "updatedAt": "2026-02-12T07:00:00.000Z",
+      "note": "Nguyễn Thị Hạnh",
+      "items": [
+        {
+          "id": "ITEM000054",
+          "name": "Bàn làm việc",
+          "quantity": 5,
+          "price": 1900000,
+          "total": 9500000
+        },
+        {
+          "id": "ITEM000055",
+          "name": "Kệ trang trí",
+          "quantity": 7,
+          "price": 1350000,
+          "total": 9450000
+        }
+      ],
+      "total": 18950000
+    },
+    {
+      "id": "HD000019",
+      "createdAt": "2026-02-14T09:10:00.000Z",
+      "updatedAt": "2026-02-14T09:10:00.000Z",
+      "note": "Cửa hàng Minh Anh",
+      "items": [
+        {
+          "id": "ITEM000056",
+          "name": "Bàn họp",
+          "quantity": 8,
+          "price": 4650000,
+          "total": 37200000
+        },
+        {
+          "id": "ITEM000057",
+          "name": "Ghế ăn",
+          "quantity": 10,
+          "price": 450000,
+          "total": 4500000
+        },
+        {
+          "id": "ITEM000058",
+          "name": "Tủ bếp",
+          "quantity": 2,
+          "price": 5550000,
+          "total": 11100000
+        },
+        {
+          "id": "ITEM000059",
+          "name": "Bàn làm việc",
+          "quantity": 4,
+          "price": 1900000,
+          "total": 7600000
+        }
+      ],
+      "total": 60400000
+    },
+    {
+      "id": "HD000020",
+      "createdAt": "2026-02-17T01:20:00.000Z",
+      "updatedAt": "2026-02-17T01:20:00.000Z",
+      "note": "Công ty Phú Quý",
+      "items": [
+        {
+          "id": "ITEM000060",
+          "name": "Tủ quần áo",
+          "quantity": 1,
+          "price": 5500000,
+          "total": 5500000
+        }
+      ],
+      "total": 5500000
+    },
+    {
+      "id": "HD000021",
+      "createdAt": "2026-02-19T03:30:00.000Z",
+      "updatedAt": "2026-02-19T03:30:00.000Z",
+      "note": "Hoàng Văn Tuấn",
+      "items": [
+        {
+          "id": "ITEM000061",
+          "name": "Giường ngủ",
+          "quantity": 4,
+          "price": 7550000,
+          "total": 30200000
+        },
+        {
+          "id": "ITEM000062",
+          "name": "Bàn học",
+          "quantity": 6,
+          "price": 1600000,
+          "total": 9600000
+        },
+        {
+          "id": "ITEM000063",
+          "name": "Ghế văn phòng",
+          "quantity": 8,
+          "price": 1000000,
+          "total": 8000000
+        }
+      ],
+      "total": 47800000
+    },
+    {
+      "id": "HD000022",
+      "createdAt": "2026-02-22T05:40:00.000Z",
+      "updatedAt": "2026-02-22T05:40:00.000Z",
+      "note": "Bùi Thị Trang",
+      "items": [
+        {
+          "id": "ITEM000064",
+          "name": "Bàn trà",
+          "quantity": 7,
+          "price": 1900000,
+          "total": 13300000
+        },
+        {
+          "id": "ITEM000065",
+          "name": "Tủ giày",
+          "quantity": 9,
+          "price": 2350000,
+          "total": 21150000
+        },
+        {
+          "id": "ITEM000066",
+          "name": "Ghế họp",
+          "quantity": 1,
+          "price": 650000,
+          "total": 650000
+        },
+        {
+          "id": "ITEM000067",
+          "name": "Giường ngủ",
+          "quantity": 3,
+          "price": 7550000,
+          "total": 22650000
+        },
+        {
+          "id": "ITEM000068",
+          "name": "Bàn học",
+          "quantity": 5,
+          "price": 1600000,
+          "total": 8000000
+        }
+      ],
+      "total": 65750000
+    },
+    {
+      "id": "HD000023",
+      "createdAt": "2026-02-24T07:50:00.000Z",
+      "updatedAt": "2026-02-24T07:50:00.000Z",
+      "note": "Công ty Phú Quý",
+      "items": [
+        {
+          "id": "ITEM000069",
+          "name": "Ghế xoay",
+          "quantity": 10,
+          "price": 1350000,
+          "total": 13500000
+        },
+        {
+          "id": "ITEM000070",
+          "name": "Tủ tài liệu",
+          "quantity": 2,
+          "price": 2500000,
+          "total": 5000000
+        }
+      ],
+      "total": 18500000
+    },
+    {
+      "id": "HD000024",
+      "createdAt": "2026-02-27T09:00:00.000Z",
+      "updatedAt": "2026-02-27T09:00:00.000Z",
+      "note": "Hoàng Văn Tuấn",
+      "items": [
+        {
+          "id": "ITEM000071",
+          "name": "Bàn làm việc",
+          "quantity": 3,
+          "price": 1800000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000072",
+          "name": "Kệ trang trí",
+          "quantity": 5,
+          "price": 1250000,
+          "total": 6250000
+        },
+        {
+          "id": "ITEM000073",
+          "name": "Tủ đầu giường",
+          "quantity": 7,
+          "price": 1600000,
+          "total": 11200000
+        },
+        {
+          "id": "ITEM000074",
+          "name": "Ghế xoay",
+          "quantity": 9,
+          "price": 1350000,
+          "total": 12150000
+        }
+      ],
+      "total": 35000000
+    },
+    {
+      "id": "HD000025",
+      "createdAt": "2026-03-01T01:10:00.000Z",
+      "updatedAt": "2026-03-01T01:10:00.000Z",
+      "note": "Trần Văn Long",
+      "items": [
+        {
+          "id": "ITEM000075",
+          "name": "Bàn họp",
+          "quantity": 6,
+          "price": 4550000,
+          "total": 27300000
+        }
+      ],
+      "total": 27300000
+    },
+    {
+      "id": "HD000026",
+      "createdAt": "2026-03-04T03:20:00.000Z",
+      "updatedAt": "2026-03-04T03:20:00.000Z",
+      "note": "Công ty An Thành",
+      "items": [
+        {
+          "id": "ITEM000076",
+          "name": "Tủ quần áo",
+          "quantity": 9,
+          "price": 5600000,
+          "total": 50400000
+        },
+        {
+          "id": "ITEM000077",
+          "name": "Kệ tivi",
+          "quantity": 1,
+          "price": 2350000,
+          "total": 2350000
+        },
+        {
+          "id": "ITEM000078",
+          "name": "Kệ sách",
+          "quantity": 3,
+          "price": 850000,
+          "total": 2550000
+        }
+      ],
+      "total": 55300000
+    },
+    {
+      "id": "HD000027",
+      "createdAt": "2026-03-06T05:30:00.000Z",
+      "updatedAt": "2026-03-06T05:30:00.000Z",
+      "note": "Nội thất Minh Long",
+      "items": [
+        {
+          "id": "ITEM000079",
+          "name": "Giường ngủ",
+          "quantity": 2,
+          "price": 7650000,
+          "total": 15300000
+        },
+        {
+          "id": "ITEM000080",
+          "name": "Bàn học",
+          "quantity": 4,
+          "price": 1500000,
+          "total": 6000000
+        },
+        {
+          "id": "ITEM000081",
+          "name": "Ghế văn phòng",
+          "quantity": 6,
+          "price": 900000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000082",
+          "name": "Tủ quần áo",
+          "quantity": 8,
+          "price": 5600000,
+          "total": 44800000
+        },
+        {
+          "id": "ITEM000083",
+          "name": "Kệ tivi",
+          "quantity": 10,
+          "price": 2350000,
+          "total": 23500000
+        }
+      ],
+      "total": 95000000
+    },
+    {
+      "id": "HD000028",
+      "createdAt": "2026-03-09T07:40:00.000Z",
+      "updatedAt": "2026-03-09T07:40:00.000Z",
+      "note": "Trần Văn Long",
+      "items": [
+        {
+          "id": "ITEM000084",
+          "name": "Bàn trà",
+          "quantity": 5,
+          "price": 1800000,
+          "total": 9000000
+        },
+        {
+          "id": "ITEM000085",
+          "name": "Tủ giày",
+          "quantity": 7,
+          "price": 2250000,
+          "total": 15750000
+        }
+      ],
+      "total": 24750000
+    },
+    {
+      "id": "HD000029",
+      "createdAt": "2026-03-11T09:50:00.000Z",
+      "updatedAt": "2026-03-11T09:50:00.000Z",
+      "note": "Công ty An Thành",
+      "items": [
+        {
+          "id": "ITEM000086",
+          "name": "Ghế xoay",
+          "quantity": 8,
+          "price": 1250000,
+          "total": 10000000
+        },
+        {
+          "id": "ITEM000087",
+          "name": "Tủ tài liệu",
+          "quantity": 10,
+          "price": 2600000,
+          "total": 26000000
+        },
+        {
+          "id": "ITEM000088",
+          "name": "Bàn ăn",
+          "quantity": 2,
+          "price": 3350000,
+          "total": 6700000
+        },
+        {
+          "id": "ITEM000089",
+          "name": "Bàn trà",
+          "quantity": 4,
+          "price": 1800000,
+          "total": 7200000
+        }
+      ],
+      "total": 49900000
+    },
+    {
+      "id": "HD000030",
+      "createdAt": "2026-03-14T01:00:00.000Z",
+      "updatedAt": "2026-03-14T01:00:00.000Z",
+      "note": "Nội thất Thành Công",
+      "items": [
+        {
+          "id": "ITEM000090",
+          "name": "Bàn làm việc",
+          "quantity": 1,
+          "price": 1900000,
+          "total": 1900000
+        }
+      ],
+      "total": 1900000
+    },
+    {
+      "id": "HD000031",
+      "createdAt": "2026-03-16T03:10:00.000Z",
+      "updatedAt": "2026-03-16T03:10:00.000Z",
+      "note": "Lê Văn Minh",
+      "items": [
+        {
+          "id": "ITEM000091",
+          "name": "Bàn họp",
+          "quantity": 4,
+          "price": 4650000,
+          "total": 18600000
+        },
+        {
+          "id": "ITEM000092",
+          "name": "Ghế ăn",
+          "quantity": 6,
+          "price": 450000,
+          "total": 2700000
+        },
+        {
+          "id": "ITEM000093",
+          "name": "Tủ bếp",
+          "quantity": 8,
+          "price": 5550000,
+          "total": 44400000
+        }
+      ],
+      "total": 65700000
+    },
+    {
+      "id": "HD000032",
+      "createdAt": "2026-03-19T05:20:00.000Z",
+      "updatedAt": "2026-03-19T05:20:00.000Z",
+      "note": "Lê Thị Thu",
+      "items": [
+        {
+          "id": "ITEM000094",
+          "name": "Tủ quần áo",
+          "quantity": 7,
+          "price": 5500000,
+          "total": 38500000
+        },
+        {
+          "id": "ITEM000095",
+          "name": "Kệ tivi",
+          "quantity": 9,
+          "price": 2250000,
+          "total": 20250000
+        },
+        {
+          "id": "ITEM000096",
+          "name": "Kệ sách",
+          "quantity": 1,
+          "price": 950000,
+          "total": 950000
+        },
+        {
+          "id": "ITEM000097",
+          "name": "Bàn họp",
+          "quantity": 3,
+          "price": 4650000,
+          "total": 13950000
+        },
+        {
+          "id": "ITEM000098",
+          "name": "Ghế ăn",
+          "quantity": 5,
+          "price": 450000,
+          "total": 2250000
+        }
+      ],
+      "total": 75900000
+    },
+    {
+      "id": "HD000033",
+      "createdAt": "2026-03-21T07:30:00.000Z",
+      "updatedAt": "2026-03-21T07:30:00.000Z",
+      "note": "Nội thất Thành Công",
+      "items": [
+        {
+          "id": "ITEM000099",
+          "name": "Giường ngủ",
+          "quantity": 10,
+          "price": 7550000,
+          "total": 75500000
+        },
+        {
+          "id": "ITEM000100",
+          "name": "Bàn học",
+          "quantity": 2,
+          "price": 1600000,
+          "total": 3200000
+        }
+      ],
+      "total": 78700000
+    },
+    {
+      "id": "HD000034",
+      "createdAt": "2026-03-24T09:40:00.000Z",
+      "updatedAt": "2026-03-24T09:40:00.000Z",
+      "note": "Lê Văn Minh",
+      "items": [
+        {
+          "id": "ITEM000101",
+          "name": "Bàn trà",
+          "quantity": 3,
+          "price": 1900000,
+          "total": 5700000
+        },
+        {
+          "id": "ITEM000102",
+          "name": "Tủ giày",
+          "quantity": 5,
+          "price": 2350000,
+          "total": 11750000
+        },
+        {
+          "id": "ITEM000103",
+          "name": "Ghế họp",
+          "quantity": 7,
+          "price": 650000,
+          "total": 4550000
+        },
+        {
+          "id": "ITEM000104",
+          "name": "Giường ngủ",
+          "quantity": 9,
+          "price": 7550000,
+          "total": 67950000
+        }
+      ],
+      "total": 89950000
+    },
+    {
+      "id": "HD000035",
+      "createdAt": "2026-03-26T01:50:00.000Z",
+      "updatedAt": "2026-03-26T01:50:00.000Z",
+      "note": "Đỗ Thị Mai",
+      "items": [
+        {
+          "id": "ITEM000105",
+          "name": "Ghế xoay",
+          "quantity": 6,
+          "price": 1350000,
+          "total": 8100000
+        }
+      ],
+      "total": 8100000
+    },
+    {
+      "id": "HD000036",
+      "createdAt": "2026-03-28T03:00:00.000Z",
+      "updatedAt": "2026-03-28T03:00:00.000Z",
+      "note": "Đặng Văn Thành",
+      "items": [
+        {
+          "id": "ITEM000106",
+          "name": "Bàn làm việc",
+          "quantity": 9,
+          "price": 1800000,
+          "total": 16200000
+        },
+        {
+          "id": "ITEM000107",
+          "name": "Kệ trang trí",
+          "quantity": 1,
+          "price": 1250000,
+          "total": 1250000
+        },
+        {
+          "id": "ITEM000108",
+          "name": "Tủ đầu giường",
+          "quantity": 3,
+          "price": 1600000,
+          "total": 4800000
+        }
+      ],
+      "total": 22250000
+    },
+    {
+      "id": "HD000037",
+      "createdAt": "2026-03-31T05:10:00.000Z",
+      "updatedAt": "2026-03-31T05:10:00.000Z",
+      "note": "Cửa hàng Gia Hưng",
+      "items": [
+        {
+          "id": "ITEM000109",
+          "name": "Bàn họp",
+          "quantity": 2,
+          "price": 4550000,
+          "total": 9100000
+        },
+        {
+          "id": "ITEM000110",
+          "name": "Ghế ăn",
+          "quantity": 4,
+          "price": 550000,
+          "total": 2200000
+        },
+        {
+          "id": "ITEM000111",
+          "name": "Tủ bếp",
+          "quantity": 6,
+          "price": 5650000,
+          "total": 33900000
+        },
+        {
+          "id": "ITEM000112",
+          "name": "Bàn làm việc",
+          "quantity": 8,
+          "price": 1800000,
+          "total": 14400000
+        },
+        {
+          "id": "ITEM000113",
+          "name": "Kệ trang trí",
+          "quantity": 10,
+          "price": 1250000,
+          "total": 12500000
+        }
+      ],
+      "total": 72100000
+    },
+    {
+      "id": "HD000038",
+      "createdAt": "2026-04-02T07:20:00.000Z",
+      "updatedAt": "2026-04-02T07:20:00.000Z",
+      "note": "Đỗ Thị Mai",
+      "items": [
+        {
+          "id": "ITEM000114",
+          "name": "Tủ quần áo",
+          "quantity": 5,
+          "price": 5600000,
+          "total": 28000000
+        },
+        {
+          "id": "ITEM000115",
+          "name": "Kệ tivi",
+          "quantity": 7,
+          "price": 2350000,
+          "total": 16450000
+        }
+      ],
+      "total": 44450000
+    },
+    {
+      "id": "HD000039",
+      "createdAt": "2026-04-05T09:30:00.000Z",
+      "updatedAt": "2026-04-05T09:30:00.000Z",
+      "note": "Đặng Văn Thành",
+      "items": [
+        {
+          "id": "ITEM000116",
+          "name": "Giường ngủ",
+          "quantity": 8,
+          "price": 7650000,
+          "total": 61200000
+        },
+        {
+          "id": "ITEM000117",
+          "name": "Bàn học",
+          "quantity": 10,
+          "price": 1500000,
+          "total": 15000000
+        },
+        {
+          "id": "ITEM000118",
+          "name": "Ghế văn phòng",
+          "quantity": 2,
+          "price": 900000,
+          "total": 1800000
+        },
+        {
+          "id": "ITEM000119",
+          "name": "Tủ quần áo",
+          "quantity": 4,
+          "price": 5600000,
+          "total": 22400000
+        }
+      ],
+      "total": 100400000
+    },
+    {
+      "id": "HD000040",
+      "createdAt": "2026-04-07T01:40:00.000Z",
+      "updatedAt": "2026-04-07T01:40:00.000Z",
+      "note": "Công ty Hoàng Gia",
+      "items": [
+        {
+          "id": "ITEM000120",
+          "name": "Bàn trà",
+          "quantity": 1,
+          "price": 1800000,
+          "total": 1800000
+        }
+      ],
+      "total": 1800000
+    },
+    {
+      "id": "HD000041",
+      "createdAt": "2026-04-10T03:50:00.000Z",
+      "updatedAt": "2026-04-10T03:50:00.000Z",
+      "note": "Nguyễn Văn An",
+      "items": [
+        {
+          "id": "ITEM000121",
+          "name": "Ghế xoay",
+          "quantity": 4,
+          "price": 1250000,
+          "total": 5000000
+        },
+        {
+          "id": "ITEM000122",
+          "name": "Tủ tài liệu",
+          "quantity": 6,
+          "price": 2600000,
+          "total": 15600000
+        },
+        {
+          "id": "ITEM000123",
+          "name": "Bàn ăn",
+          "quantity": 8,
+          "price": 3350000,
+          "total": 26800000
+        }
+      ],
+      "total": 47400000
+    },
+    {
+      "id": "HD000042",
+      "createdAt": "2026-04-12T05:00:00.000Z",
+      "updatedAt": "2026-04-12T05:00:00.000Z",
+      "note": "Phạm Minh Đức",
+      "items": [
+        {
+          "id": "ITEM000124",
+          "name": "Bàn làm việc",
+          "quantity": 7,
+          "price": 1900000,
+          "total": 13300000
+        },
+        {
+          "id": "ITEM000125",
+          "name": "Kệ trang trí",
+          "quantity": 9,
+          "price": 1350000,
+          "total": 12150000
+        },
+        {
+          "id": "ITEM000126",
+          "name": "Tủ đầu giường",
+          "quantity": 1,
+          "price": 1500000,
+          "total": 1500000
+        },
+        {
+          "id": "ITEM000127",
+          "name": "Ghế xoay",
+          "quantity": 3,
+          "price": 1250000,
+          "total": 3750000
+        },
+        {
+          "id": "ITEM000128",
+          "name": "Tủ tài liệu",
+          "quantity": 5,
+          "price": 2600000,
+          "total": 13000000
+        }
+      ],
+      "total": 43700000
+    },
+    {
+      "id": "HD000043",
+      "createdAt": "2026-04-15T07:10:00.000Z",
+      "updatedAt": "2026-04-15T07:10:00.000Z",
+      "note": "Công ty Hoàng Gia",
+      "items": [
+        {
+          "id": "ITEM000129",
+          "name": "Bàn họp",
+          "quantity": 10,
+          "price": 4650000,
+          "total": 46500000
+        },
+        {
+          "id": "ITEM000130",
+          "name": "Ghế ăn",
+          "quantity": 2,
+          "price": 450000,
+          "total": 900000
+        }
+      ],
+      "total": 47400000
+    },
+    {
+      "id": "HD000044",
+      "createdAt": "2026-04-17T09:20:00.000Z",
+      "updatedAt": "2026-04-17T09:20:00.000Z",
+      "note": "Nguyễn Văn An",
+      "items": [
+        {
+          "id": "ITEM000131",
+          "name": "Tủ quần áo",
+          "quantity": 3,
+          "price": 5500000,
+          "total": 16500000
+        },
+        {
+          "id": "ITEM000132",
+          "name": "Kệ tivi",
+          "quantity": 5,
+          "price": 2250000,
+          "total": 11250000
+        },
+        {
+          "id": "ITEM000133",
+          "name": "Kệ sách",
+          "quantity": 7,
+          "price": 950000,
+          "total": 6650000
+        },
+        {
+          "id": "ITEM000134",
+          "name": "Bàn họp",
+          "quantity": 9,
+          "price": 4650000,
+          "total": 41850000
+        }
+      ],
+      "total": 76250000
+    },
+    {
+      "id": "HD000045",
+      "createdAt": "2026-04-20T01:30:00.000Z",
+      "updatedAt": "2026-04-20T01:30:00.000Z",
+      "note": "Phạm Thị Lan",
+      "items": [
+        {
+          "id": "ITEM000135",
+          "name": "Giường ngủ",
+          "quantity": 6,
+          "price": 7550000,
+          "total": 45300000
+        }
+      ],
+      "total": 45300000
+    },
+    {
+      "id": "HD000046",
+      "createdAt": "2026-04-22T03:40:00.000Z",
+      "updatedAt": "2026-04-22T03:40:00.000Z",
+      "note": "Vũ Văn Nam",
+      "items": [
+        {
+          "id": "ITEM000136",
+          "name": "Bàn trà",
+          "quantity": 9,
+          "price": 1900000,
+          "total": 17100000
+        },
+        {
+          "id": "ITEM000137",
+          "name": "Tủ giày",
+          "quantity": 1,
+          "price": 2350000,
+          "total": 2350000
+        },
+        {
+          "id": "ITEM000138",
+          "name": "Ghế họp",
+          "quantity": 3,
+          "price": 650000,
+          "total": 1950000
+        }
+      ],
+      "total": 21400000
+    },
+    {
+      "id": "HD000047",
+      "createdAt": "2026-04-25T05:50:00.000Z",
+      "updatedAt": "2026-04-25T05:50:00.000Z",
+      "note": "Công ty Đông Á",
+      "items": [
+        {
+          "id": "ITEM000139",
+          "name": "Ghế xoay",
+          "quantity": 2,
+          "price": 1350000,
+          "total": 2700000
+        },
+        {
+          "id": "ITEM000140",
+          "name": "Tủ tài liệu",
+          "quantity": 4,
+          "price": 2500000,
+          "total": 10000000
+        },
+        {
+          "id": "ITEM000141",
+          "name": "Bàn ăn",
+          "quantity": 6,
+          "price": 3250000,
+          "total": 19500000
+        },
+        {
+          "id": "ITEM000142",
+          "name": "Bàn trà",
+          "quantity": 8,
+          "price": 1900000,
+          "total": 15200000
+        },
+        {
+          "id": "ITEM000143",
+          "name": "Tủ giày",
+          "quantity": 10,
+          "price": 2350000,
+          "total": 23500000
+        }
+      ],
+      "total": 70900000
+    },
+    {
+      "id": "HD000048",
+      "createdAt": "2026-04-27T07:00:00.000Z",
+      "updatedAt": "2026-04-27T07:00:00.000Z",
+      "note": "Phạm Thị Lan",
+      "items": [
+        {
+          "id": "ITEM000144",
+          "name": "Bàn làm việc",
+          "quantity": 5,
+          "price": 1800000,
+          "total": 9000000
+        },
+        {
+          "id": "ITEM000145",
+          "name": "Kệ trang trí",
+          "quantity": 7,
+          "price": 1250000,
+          "total": 8750000
+        }
+      ],
+      "total": 17750000
+    },
+    {
+      "id": "HD000049",
+      "createdAt": "2026-04-30T09:10:00.000Z",
+      "updatedAt": "2026-04-30T09:10:00.000Z",
+      "note": "Vũ Văn Nam",
+      "items": [
+        {
+          "id": "ITEM000146",
+          "name": "Bàn họp",
+          "quantity": 8,
+          "price": 4550000,
+          "total": 36400000
+        },
+        {
+          "id": "ITEM000147",
+          "name": "Ghế ăn",
+          "quantity": 10,
+          "price": 550000,
+          "total": 5500000
+        },
+        {
+          "id": "ITEM000148",
+          "name": "Tủ bếp",
+          "quantity": 2,
+          "price": 5650000,
+          "total": 11300000
+        },
+        {
+          "id": "ITEM000149",
+          "name": "Bàn làm việc",
+          "quantity": 4,
+          "price": 1800000,
+          "total": 7200000
+        }
+      ],
+      "total": 60400000
+    },
+    {
+      "id": "HD000050",
+      "createdAt": "2026-05-02T01:20:00.000Z",
+      "updatedAt": "2026-05-02T01:20:00.000Z",
+      "note": "Công ty Minh Phát",
+      "items": [
+        {
+          "id": "ITEM000150",
+          "name": "Tủ quần áo",
+          "quantity": 1,
+          "price": 5600000,
+          "total": 5600000
+        }
+      ],
+      "total": 5600000
+    },
+    {
+      "id": "HD000051",
+      "createdAt": "2026-05-05T03:30:00.000Z",
+      "updatedAt": "2026-05-05T03:30:00.000Z",
+      "note": "Công ty Đại Việt",
+      "items": [
+        {
+          "id": "ITEM000151",
+          "name": "Giường ngủ",
+          "quantity": 4,
+          "price": 7650000,
+          "total": 30600000
+        },
+        {
+          "id": "ITEM000152",
+          "name": "Bàn học",
+          "quantity": 6,
+          "price": 1500000,
+          "total": 9000000
+        },
+        {
+          "id": "ITEM000153",
+          "name": "Ghế văn phòng",
+          "quantity": 8,
+          "price": 900000,
+          "total": 7200000
+        }
+      ],
+      "total": 46800000
+    },
+    {
+      "id": "HD000052",
+      "createdAt": "2026-05-07T05:40:00.000Z",
+      "updatedAt": "2026-05-07T05:40:00.000Z",
+      "note": "Nguyễn Đức Anh",
+      "items": [
+        {
+          "id": "ITEM000154",
+          "name": "Bàn trà",
+          "quantity": 7,
+          "price": 1800000,
+          "total": 12600000
+        },
+        {
+          "id": "ITEM000155",
+          "name": "Tủ giày",
+          "quantity": 9,
+          "price": 2250000,
+          "total": 20250000
+        },
+        {
+          "id": "ITEM000156",
+          "name": "Ghế họp",
+          "quantity": 1,
+          "price": 750000,
+          "total": 750000
+        },
+        {
+          "id": "ITEM000157",
+          "name": "Giường ngủ",
+          "quantity": 3,
+          "price": 7650000,
+          "total": 22950000
+        },
+        {
+          "id": "ITEM000158",
+          "name": "Bàn học",
+          "quantity": 5,
+          "price": 1500000,
+          "total": 7500000
+        }
+      ],
+      "total": 64050000
+    },
+    {
+      "id": "HD000053",
+      "createdAt": "2026-05-10T07:50:00.000Z",
+      "updatedAt": "2026-05-10T07:50:00.000Z",
+      "note": "Công ty Minh Phát",
+      "items": [
+        {
+          "id": "ITEM000159",
+          "name": "Ghế xoay",
+          "quantity": 10,
+          "price": 1250000,
+          "total": 12500000
+        },
+        {
+          "id": "ITEM000160",
+          "name": "Tủ tài liệu",
+          "quantity": 2,
+          "price": 2600000,
+          "total": 5200000
+        }
+      ],
+      "total": 17700000
+    },
+    {
+      "id": "HD000054",
+      "createdAt": "2026-05-12T09:00:00.000Z",
+      "updatedAt": "2026-05-12T09:00:00.000Z",
+      "note": "Công ty Đại Việt",
+      "items": [
+        {
+          "id": "ITEM000161",
+          "name": "Bàn làm việc",
+          "quantity": 3,
+          "price": 1900000,
+          "total": 5700000
+        },
+        {
+          "id": "ITEM000162",
+          "name": "Kệ trang trí",
+          "quantity": 5,
+          "price": 1350000,
+          "total": 6750000
+        },
+        {
+          "id": "ITEM000163",
+          "name": "Tủ đầu giường",
+          "quantity": 7,
+          "price": 1500000,
+          "total": 10500000
+        },
+        {
+          "id": "ITEM000164",
+          "name": "Ghế xoay",
+          "quantity": 9,
+          "price": 1250000,
+          "total": 11250000
+        }
+      ],
+      "total": 34200000
+    },
+    {
+      "id": "HD000055",
+      "createdAt": "2026-05-15T01:10:00.000Z",
+      "updatedAt": "2026-05-15T01:10:00.000Z",
+      "note": "Trần Thị Hương",
+      "items": [
+        {
+          "id": "ITEM000165",
+          "name": "Bàn họp",
+          "quantity": 6,
+          "price": 4650000,
+          "total": 27900000
+        }
+      ],
+      "total": 27900000
+    },
+    {
+      "id": "HD000056",
+      "createdAt": "2026-05-17T03:20:00.000Z",
+      "updatedAt": "2026-05-17T03:20:00.000Z",
+      "note": "Nguyễn Thị Hạnh",
+      "items": [
+        {
+          "id": "ITEM000166",
+          "name": "Tủ quần áo",
+          "quantity": 9,
+          "price": 5500000,
+          "total": 49500000
+        },
+        {
+          "id": "ITEM000167",
+          "name": "Kệ tivi",
+          "quantity": 1,
+          "price": 2250000,
+          "total": 2250000
+        },
+        {
+          "id": "ITEM000168",
+          "name": "Kệ sách",
+          "quantity": 3,
+          "price": 950000,
+          "total": 2850000
+        }
+      ],
+      "total": 54600000
+    },
+    {
+      "id": "HD000057",
+      "createdAt": "2026-05-20T05:30:00.000Z",
+      "updatedAt": "2026-05-20T05:30:00.000Z",
+      "note": "Cửa hàng Minh Anh",
+      "items": [
+        {
+          "id": "ITEM000169",
+          "name": "Giường ngủ",
+          "quantity": 2,
+          "price": 7550000,
+          "total": 15100000
+        },
+        {
+          "id": "ITEM000170",
+          "name": "Bàn học",
+          "quantity": 4,
+          "price": 1600000,
+          "total": 6400000
+        },
+        {
+          "id": "ITEM000171",
+          "name": "Ghế văn phòng",
+          "quantity": 6,
+          "price": 1000000,
+          "total": 6000000
+        },
+        {
+          "id": "ITEM000172",
+          "name": "Tủ quần áo",
+          "quantity": 8,
+          "price": 5500000,
+          "total": 44000000
+        },
+        {
+          "id": "ITEM000173",
+          "name": "Kệ tivi",
+          "quantity": 10,
+          "price": 2250000,
+          "total": 22500000
+        }
+      ],
+      "total": 94000000
+    },
+    {
+      "id": "HD000058",
+      "createdAt": "2026-05-22T07:40:00.000Z",
+      "updatedAt": "2026-05-22T07:40:00.000Z",
+      "note": "Trần Thị Hương",
+      "items": [
+        {
+          "id": "ITEM000174",
+          "name": "Bàn trà",
+          "quantity": 5,
+          "price": 1900000,
+          "total": 9500000
+        },
+        {
+          "id": "ITEM000175",
+          "name": "Tủ giày",
+          "quantity": 7,
+          "price": 2350000,
+          "total": 16450000
+        }
+      ],
+      "total": 25950000
+    },
+    {
+      "id": "HD000059",
+      "createdAt": "2026-05-25T09:50:00.000Z",
+      "updatedAt": "2026-05-25T09:50:00.000Z",
+      "note": "Nguyễn Thị Hạnh",
+      "items": [
+        {
+          "id": "ITEM000176",
+          "name": "Ghế xoay",
+          "quantity": 8,
+          "price": 1350000,
+          "total": 10800000
+        },
+        {
+          "id": "ITEM000177",
+          "name": "Tủ tài liệu",
+          "quantity": 10,
+          "price": 2500000,
+          "total": 25000000
+        },
+        {
+          "id": "ITEM000178",
+          "name": "Bàn ăn",
+          "quantity": 2,
+          "price": 3250000,
+          "total": 6500000
+        },
+        {
+          "id": "ITEM000179",
+          "name": "Bàn trà",
+          "quantity": 4,
+          "price": 1900000,
+          "total": 7600000
+        }
+      ],
+      "total": 49900000
+    },
+    {
+      "id": "HD000060",
+      "createdAt": "2026-05-27T01:00:00.000Z",
+      "updatedAt": "2026-05-27T01:00:00.000Z",
+      "note": "Bùi Thị Trang",
+      "items": [
+        {
+          "id": "ITEM000180",
+          "name": "Bàn làm việc",
+          "quantity": 1,
+          "price": 1800000,
+          "total": 1800000
+        }
+      ],
+      "total": 1800000
+    },
+    {
+      "id": "HD000061",
+      "createdAt": "2026-05-30T03:10:00.000Z",
+      "updatedAt": "2026-05-30T03:10:00.000Z",
+      "note": "Công ty Phú Quý",
+      "items": [
+        {
+          "id": "ITEM000181",
+          "name": "Bàn họp",
+          "quantity": 4,
+          "price": 4550000,
+          "total": 18200000
+        },
+        {
+          "id": "ITEM000182",
+          "name": "Ghế ăn",
+          "quantity": 6,
+          "price": 550000,
+          "total": 3300000
+        },
+        {
+          "id": "ITEM000183",
+          "name": "Tủ bếp",
+          "quantity": 8,
+          "price": 5650000,
+          "total": 45200000
+        }
+      ],
+      "total": 66700000
+    },
+    {
+      "id": "HD000062",
+      "createdAt": "2026-06-01T05:20:00.000Z",
+      "updatedAt": "2026-06-01T05:20:00.000Z",
+      "note": "Hoàng Văn Tuấn",
+      "items": [
+        {
+          "id": "ITEM000184",
+          "name": "Tủ quần áo",
+          "quantity": 7,
+          "price": 5600000,
+          "total": 39200000
+        },
+        {
+          "id": "ITEM000185",
+          "name": "Kệ tivi",
+          "quantity": 9,
+          "price": 2350000,
+          "total": 21150000
+        },
+        {
+          "id": "ITEM000186",
+          "name": "Kệ sách",
+          "quantity": 1,
+          "price": 850000,
+          "total": 850000
+        },
+        {
+          "id": "ITEM000187",
+          "name": "Bàn họp",
+          "quantity": 3,
+          "price": 4550000,
+          "total": 13650000
+        },
+        {
+          "id": "ITEM000188",
+          "name": "Ghế ăn",
+          "quantity": 5,
+          "price": 550000,
+          "total": 2750000
+        }
+      ],
+      "total": 77600000
+    },
+    {
+      "id": "HD000063",
+      "createdAt": "2026-06-04T07:30:00.000Z",
+      "updatedAt": "2026-06-04T07:30:00.000Z",
+      "note": "Bùi Thị Trang",
+      "items": [
+        {
+          "id": "ITEM000189",
+          "name": "Giường ngủ",
+          "quantity": 10,
+          "price": 7650000,
+          "total": 76500000
+        },
+        {
+          "id": "ITEM000190",
+          "name": "Bàn học",
+          "quantity": 2,
+          "price": 1500000,
+          "total": 3000000
+        }
+      ],
+      "total": 79500000
+    },
+    {
+      "id": "HD000064",
+      "createdAt": "2026-06-06T09:40:00.000Z",
+      "updatedAt": "2026-06-06T09:40:00.000Z",
+      "note": "Công ty Phú Quý",
+      "items": [
+        {
+          "id": "ITEM000191",
+          "name": "Bàn trà",
+          "quantity": 3,
+          "price": 1800000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000192",
+          "name": "Tủ giày",
+          "quantity": 5,
+          "price": 2250000,
+          "total": 11250000
+        },
+        {
+          "id": "ITEM000193",
+          "name": "Ghế họp",
+          "quantity": 7,
+          "price": 750000,
+          "total": 5250000
+        },
+        {
+          "id": "ITEM000194",
+          "name": "Giường ngủ",
+          "quantity": 9,
+          "price": 7650000,
+          "total": 68850000
+        }
+      ],
+      "total": 90750000
+    },
+    {
+      "id": "HD000065",
+      "createdAt": "2026-06-09T01:50:00.000Z",
+      "updatedAt": "2026-06-09T01:50:00.000Z",
+      "note": "Nội thất Minh Long",
+      "items": [
+        {
+          "id": "ITEM000195",
+          "name": "Ghế xoay",
+          "quantity": 6,
+          "price": 1250000,
+          "total": 7500000
+        }
+      ],
+      "total": 7500000
+    },
+    {
+      "id": "HD000066",
+      "createdAt": "2026-06-11T03:00:00.000Z",
+      "updatedAt": "2026-06-11T03:00:00.000Z",
+      "note": "Trần Văn Long",
+      "items": [
+        {
+          "id": "ITEM000196",
+          "name": "Bàn làm việc",
+          "quantity": 9,
+          "price": 1900000,
+          "total": 17100000
+        },
+        {
+          "id": "ITEM000197",
+          "name": "Kệ trang trí",
+          "quantity": 1,
+          "price": 1350000,
+          "total": 1350000
+        },
+        {
+          "id": "ITEM000198",
+          "name": "Tủ đầu giường",
+          "quantity": 3,
+          "price": 1500000,
+          "total": 4500000
+        }
+      ],
+      "total": 22950000
+    },
+    {
+      "id": "HD000067",
+      "createdAt": "2026-06-14T05:10:00.000Z",
+      "updatedAt": "2026-06-14T05:10:00.000Z",
+      "note": "Công ty An Thành",
+      "items": [
+        {
+          "id": "ITEM000199",
+          "name": "Bàn họp",
+          "quantity": 2,
+          "price": 4650000,
+          "total": 9300000
+        },
+        {
+          "id": "ITEM000200",
+          "name": "Ghế ăn",
+          "quantity": 4,
+          "price": 450000,
+          "total": 1800000
+        },
+        {
+          "id": "ITEM000201",
+          "name": "Tủ bếp",
+          "quantity": 6,
+          "price": 5550000,
+          "total": 33300000
+        },
+        {
+          "id": "ITEM000202",
+          "name": "Bàn làm việc",
+          "quantity": 8,
+          "price": 1900000,
+          "total": 15200000
+        },
+        {
+          "id": "ITEM000203",
+          "name": "Kệ trang trí",
+          "quantity": 10,
+          "price": 1350000,
+          "total": 13500000
+        }
+      ],
+      "total": 73100000
+    },
+    {
+      "id": "HD000068",
+      "createdAt": "2026-06-16T07:20:00.000Z",
+      "updatedAt": "2026-06-16T07:20:00.000Z",
+      "note": "Nội thất Minh Long",
+      "items": [
+        {
+          "id": "ITEM000204",
+          "name": "Tủ quần áo",
+          "quantity": 5,
+          "price": 5500000,
+          "total": 27500000
+        },
+        {
+          "id": "ITEM000205",
+          "name": "Kệ tivi",
+          "quantity": 7,
+          "price": 2250000,
+          "total": 15750000
+        }
+      ],
+      "total": 43250000
+    },
+    {
+      "id": "HD000069",
+      "createdAt": "2026-06-18T09:30:00.000Z",
+      "updatedAt": "2026-06-18T09:30:00.000Z",
+      "note": "Trần Văn Long",
+      "items": [
+        {
+          "id": "ITEM000206",
+          "name": "Giường ngủ",
+          "quantity": 8,
+          "price": 7550000,
+          "total": 60400000
+        },
+        {
+          "id": "ITEM000207",
+          "name": "Bàn học",
+          "quantity": 10,
+          "price": 1600000,
+          "total": 16000000
+        },
+        {
+          "id": "ITEM000208",
+          "name": "Ghế văn phòng",
+          "quantity": 2,
+          "price": 1000000,
+          "total": 2000000
+        },
+        {
+          "id": "ITEM000209",
+          "name": "Tủ quần áo",
+          "quantity": 4,
+          "price": 5500000,
+          "total": 22000000
+        }
+      ],
+      "total": 100400000
+    },
+    {
+      "id": "HD000070",
+      "createdAt": "2026-06-21T01:40:00.000Z",
+      "updatedAt": "2026-06-21T01:40:00.000Z",
+      "note": "Lê Thị Thu",
+      "items": [
+        {
+          "id": "ITEM000210",
+          "name": "Bàn trà",
+          "quantity": 1,
+          "price": 1900000,
+          "total": 1900000
+        }
+      ],
+      "total": 1900000
+    },
+    {
+      "id": "HD000071",
+      "createdAt": "2026-06-23T03:50:00.000Z",
+      "updatedAt": "2026-06-23T03:50:00.000Z",
+      "note": "Nội thất Thành Công",
+      "items": [
+        {
+          "id": "ITEM000211",
+          "name": "Ghế xoay",
+          "quantity": 4,
+          "price": 1350000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000212",
+          "name": "Tủ tài liệu",
+          "quantity": 6,
+          "price": 2500000,
+          "total": 15000000
+        },
+        {
+          "id": "ITEM000213",
+          "name": "Bàn ăn",
+          "quantity": 8,
+          "price": 3250000,
+          "total": 26000000
+        }
+      ],
+      "total": 46400000
+    },
+    {
+      "id": "HD000072",
+      "createdAt": "2026-06-26T05:00:00.000Z",
+      "updatedAt": "2026-06-26T05:00:00.000Z",
+      "note": "Lê Văn Minh",
+      "items": [
+        {
+          "id": "ITEM000214",
+          "name": "Bàn làm việc",
+          "quantity": 7,
+          "price": 1800000,
+          "total": 12600000
+        },
+        {
+          "id": "ITEM000215",
+          "name": "Kệ trang trí",
+          "quantity": 9,
+          "price": 1250000,
+          "total": 11250000
+        },
+        {
+          "id": "ITEM000216",
+          "name": "Tủ đầu giường",
+          "quantity": 1,
+          "price": 1600000,
+          "total": 1600000
+        },
+        {
+          "id": "ITEM000217",
+          "name": "Ghế xoay",
+          "quantity": 3,
+          "price": 1350000,
+          "total": 4050000
+        },
+        {
+          "id": "ITEM000218",
+          "name": "Tủ tài liệu",
+          "quantity": 5,
+          "price": 2500000,
+          "total": 12500000
+        }
+      ],
+      "total": 42000000
+    },
+    {
+      "id": "HD000073",
+      "createdAt": "2026-06-28T07:10:00.000Z",
+      "updatedAt": "2026-06-28T07:10:00.000Z",
+      "note": "Lê Thị Thu",
+      "items": [
+        {
+          "id": "ITEM000219",
+          "name": "Bàn họp",
+          "quantity": 10,
+          "price": 4550000,
+          "total": 45500000
+        },
+        {
+          "id": "ITEM000220",
+          "name": "Ghế ăn",
+          "quantity": 2,
+          "price": 550000,
+          "total": 1100000
+        }
+      ],
+      "total": 46600000
+    },
+    {
+      "id": "HD000074",
+      "createdAt": "2026-07-01T09:20:00.000Z",
+      "updatedAt": "2026-07-01T09:20:00.000Z",
+      "note": "Nội thất Thành Công",
+      "items": [
+        {
+          "id": "ITEM000221",
+          "name": "Tủ quần áo",
+          "quantity": 3,
+          "price": 5600000,
+          "total": 16800000
+        },
+        {
+          "id": "ITEM000222",
+          "name": "Kệ tivi",
+          "quantity": 5,
+          "price": 2350000,
+          "total": 11750000
+        },
+        {
+          "id": "ITEM000223",
+          "name": "Kệ sách",
+          "quantity": 7,
+          "price": 850000,
+          "total": 5950000
+        },
+        {
+          "id": "ITEM000224",
+          "name": "Bàn họp",
+          "quantity": 9,
+          "price": 4550000,
+          "total": 40950000
+        }
+      ],
+      "total": 75450000
+    },
+    {
+      "id": "HD000075",
+      "createdAt": "2026-07-03T01:30:00.000Z",
+      "updatedAt": "2026-07-03T01:30:00.000Z",
+      "note": "Cửa hàng Gia Hưng",
+      "items": [
+        {
+          "id": "ITEM000225",
+          "name": "Giường ngủ",
+          "quantity": 6,
+          "price": 7650000,
+          "total": 45900000
+        }
+      ],
+      "total": 45900000
+    },
+    {
+      "id": "HD000076",
+      "createdAt": "2026-07-06T03:40:00.000Z",
+      "updatedAt": "2026-07-06T03:40:00.000Z",
+      "note": "Đỗ Thị Mai",
+      "items": [
+        {
+          "id": "ITEM000226",
+          "name": "Bàn trà",
+          "quantity": 9,
+          "price": 1800000,
+          "total": 16200000
+        },
+        {
+          "id": "ITEM000227",
+          "name": "Tủ giày",
+          "quantity": 1,
+          "price": 2250000,
+          "total": 2250000
+        },
+        {
+          "id": "ITEM000228",
+          "name": "Ghế họp",
+          "quantity": 3,
+          "price": 750000,
+          "total": 2250000
+        }
+      ],
+      "total": 20700000
+    },
+    {
+      "id": "HD000077",
+      "createdAt": "2026-07-08T05:50:00.000Z",
+      "updatedAt": "2026-07-08T05:50:00.000Z",
+      "note": "Đặng Văn Thành",
+      "items": [
+        {
+          "id": "ITEM000229",
+          "name": "Ghế xoay",
+          "quantity": 2,
+          "price": 1250000,
+          "total": 2500000
+        },
+        {
+          "id": "ITEM000230",
+          "name": "Tủ tài liệu",
+          "quantity": 4,
+          "price": 2600000,
+          "total": 10400000
+        },
+        {
+          "id": "ITEM000231",
+          "name": "Bàn ăn",
+          "quantity": 6,
+          "price": 3350000,
+          "total": 20100000
+        },
+        {
+          "id": "ITEM000232",
+          "name": "Bàn trà",
+          "quantity": 8,
+          "price": 1800000,
+          "total": 14400000
+        },
+        {
+          "id": "ITEM000233",
+          "name": "Tủ giày",
+          "quantity": 10,
+          "price": 2250000,
+          "total": 22500000
+        }
+      ],
+      "total": 69900000
+    },
+    {
+      "id": "HD000078",
+      "createdAt": "2026-07-11T07:00:00.000Z",
+      "updatedAt": "2026-07-11T07:00:00.000Z",
+      "note": "Cửa hàng Gia Hưng",
+      "items": [
+        {
+          "id": "ITEM000234",
+          "name": "Bàn làm việc",
+          "quantity": 5,
+          "price": 1900000,
+          "total": 9500000
+        },
+        {
+          "id": "ITEM000235",
+          "name": "Kệ trang trí",
+          "quantity": 7,
+          "price": 1350000,
+          "total": 9450000
+        }
+      ],
+      "total": 18950000
+    },
+    {
+      "id": "HD000079",
+      "createdAt": "2026-07-13T09:10:00.000Z",
+      "updatedAt": "2026-07-13T09:10:00.000Z",
+      "note": "Đỗ Thị Mai",
+      "items": [
+        {
+          "id": "ITEM000236",
+          "name": "Bàn họp",
+          "quantity": 8,
+          "price": 4650000,
+          "total": 37200000
+        },
+        {
+          "id": "ITEM000237",
+          "name": "Ghế ăn",
+          "quantity": 10,
+          "price": 450000,
+          "total": 4500000
+        },
+        {
+          "id": "ITEM000238",
+          "name": "Tủ bếp",
+          "quantity": 2,
+          "price": 5550000,
+          "total": 11100000
+        },
+        {
+          "id": "ITEM000239",
+          "name": "Bàn làm việc",
+          "quantity": 4,
+          "price": 1900000,
+          "total": 7600000
+        }
+      ],
+      "total": 60400000
+    },
+    {
+      "id": "HD000080",
+      "createdAt": "2026-07-16T01:20:00.000Z",
+      "updatedAt": "2026-07-16T01:20:00.000Z",
+      "note": "Phạm Minh Đức",
+      "items": [
+        {
+          "id": "ITEM000240",
+          "name": "Tủ quần áo",
+          "quantity": 1,
+          "price": 5500000,
+          "total": 5500000
+        }
+      ],
+      "total": 5500000
+    },
+    {
+      "id": "HD000081",
+      "createdAt": "2026-07-18T03:30:00.000Z",
+      "updatedAt": "2026-07-18T03:30:00.000Z",
+      "note": "Công ty Hoàng Gia",
+      "items": [
+        {
+          "id": "ITEM000241",
+          "name": "Giường ngủ",
+          "quantity": 4,
+          "price": 7550000,
+          "total": 30200000
+        },
+        {
+          "id": "ITEM000242",
+          "name": "Bàn học",
+          "quantity": 6,
+          "price": 1600000,
+          "total": 9600000
+        },
+        {
+          "id": "ITEM000243",
+          "name": "Ghế văn phòng",
+          "quantity": 8,
+          "price": 1000000,
+          "total": 8000000
+        }
+      ],
+      "total": 47800000
+    },
+    {
+      "id": "HD000082",
+      "createdAt": "2026-07-21T05:40:00.000Z",
+      "updatedAt": "2026-07-21T05:40:00.000Z",
+      "note": "Nguyễn Văn An",
+      "items": [
+        {
+          "id": "ITEM000244",
+          "name": "Bàn trà",
+          "quantity": 7,
+          "price": 1900000,
+          "total": 13300000
+        },
+        {
+          "id": "ITEM000245",
+          "name": "Tủ giày",
+          "quantity": 9,
+          "price": 2350000,
+          "total": 21150000
+        },
+        {
+          "id": "ITEM000246",
+          "name": "Ghế họp",
+          "quantity": 1,
+          "price": 650000,
+          "total": 650000
+        },
+        {
+          "id": "ITEM000247",
+          "name": "Giường ngủ",
+          "quantity": 3,
+          "price": 7550000,
+          "total": 22650000
+        },
+        {
+          "id": "ITEM000248",
+          "name": "Bàn học",
+          "quantity": 5,
+          "price": 1600000,
+          "total": 8000000
+        }
+      ],
+      "total": 65750000
+    },
+    {
+      "id": "HD000083",
+      "createdAt": "2026-07-23T07:50:00.000Z",
+      "updatedAt": "2026-07-23T07:50:00.000Z",
+      "note": "Phạm Minh Đức",
+      "items": [
+        {
+          "id": "ITEM000249",
+          "name": "Ghế xoay",
+          "quantity": 10,
+          "price": 1350000,
+          "total": 13500000
+        },
+        {
+          "id": "ITEM000250",
+          "name": "Tủ tài liệu",
+          "quantity": 2,
+          "price": 2500000,
+          "total": 5000000
+        }
+      ],
+      "total": 18500000
+    },
+    {
+      "id": "HD000084",
+      "createdAt": "2026-07-26T09:00:00.000Z",
+      "updatedAt": "2026-07-26T09:00:00.000Z",
+      "note": "Công ty Hoàng Gia",
+      "items": [
+        {
+          "id": "ITEM000251",
+          "name": "Bàn làm việc",
+          "quantity": 3,
+          "price": 1800000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000252",
+          "name": "Kệ trang trí",
+          "quantity": 5,
+          "price": 1250000,
+          "total": 6250000
+        },
+        {
+          "id": "ITEM000253",
+          "name": "Tủ đầu giường",
+          "quantity": 7,
+          "price": 1600000,
+          "total": 11200000
+        },
+        {
+          "id": "ITEM000254",
+          "name": "Ghế xoay",
+          "quantity": 9,
+          "price": 1350000,
+          "total": 12150000
+        }
+      ],
+      "total": 35000000
+    },
+    {
+      "id": "HD000085",
+      "createdAt": "2026-07-28T01:10:00.000Z",
+      "updatedAt": "2026-07-28T01:10:00.000Z",
+      "note": "Công ty Đông Á",
+      "items": [
+        {
+          "id": "ITEM000255",
+          "name": "Bàn họp",
+          "quantity": 6,
+          "price": 4550000,
+          "total": 27300000
+        }
+      ],
+      "total": 27300000
+    },
+    {
+      "id": "HD000086",
+      "createdAt": "2026-07-31T03:20:00.000Z",
+      "updatedAt": "2026-07-31T03:20:00.000Z",
+      "note": "Phạm Thị Lan",
+      "items": [
+        {
+          "id": "ITEM000256",
+          "name": "Tủ quần áo",
+          "quantity": 9,
+          "price": 5600000,
+          "total": 50400000
+        },
+        {
+          "id": "ITEM000257",
+          "name": "Kệ tivi",
+          "quantity": 1,
+          "price": 2350000,
+          "total": 2350000
+        },
+        {
+          "id": "ITEM000258",
+          "name": "Kệ sách",
+          "quantity": 3,
+          "price": 850000,
+          "total": 2550000
+        }
+      ],
+      "total": 55300000
+    },
+    {
+      "id": "HD000087",
+      "createdAt": "2026-08-02T05:30:00.000Z",
+      "updatedAt": "2026-08-02T05:30:00.000Z",
+      "note": "Vũ Văn Nam",
+      "items": [
+        {
+          "id": "ITEM000259",
+          "name": "Giường ngủ",
+          "quantity": 2,
+          "price": 7650000,
+          "total": 15300000
+        },
+        {
+          "id": "ITEM000260",
+          "name": "Bàn học",
+          "quantity": 4,
+          "price": 1500000,
+          "total": 6000000
+        },
+        {
+          "id": "ITEM000261",
+          "name": "Ghế văn phòng",
+          "quantity": 6,
+          "price": 900000,
+          "total": 5400000
+        },
+        {
+          "id": "ITEM000262",
+          "name": "Tủ quần áo",
+          "quantity": 8,
+          "price": 5600000,
+          "total": 44800000
+        },
+        {
+          "id": "ITEM000263",
+          "name": "Kệ tivi",
+          "quantity": 10,
+          "price": 2350000,
+          "total": 23500000
+        }
+      ],
+      "total": 95000000
+    },
+    {
+      "id": "HD000088",
+      "createdAt": "2026-08-05T07:40:00.000Z",
+      "updatedAt": "2026-08-05T07:40:00.000Z",
+      "note": "Công ty Đông Á",
+      "items": [
+        {
+          "id": "ITEM000264",
+          "name": "Bàn trà",
+          "quantity": 5,
+          "price": 1800000,
+          "total": 9000000
+        },
+        {
+          "id": "ITEM000265",
+          "name": "Tủ giày",
+          "quantity": 7,
+          "price": 2250000,
+          "total": 15750000
+        }
+      ],
+      "total": 24750000
+    },
+    {
+      "id": "HD000089",
+      "createdAt": "2026-08-07T09:50:00.000Z",
+      "updatedAt": "2026-08-07T09:50:00.000Z",
+      "note": "Phạm Thị Lan",
+      "items": [
+        {
+          "id": "ITEM000266",
+          "name": "Ghế xoay",
+          "quantity": 8,
+          "price": 1250000,
+          "total": 10000000
+        },
+        {
+          "id": "ITEM000267",
+          "name": "Tủ tài liệu",
+          "quantity": 10,
+          "price": 2600000,
+          "total": 26000000
+        },
+        {
+          "id": "ITEM000268",
+          "name": "Bàn ăn",
+          "quantity": 2,
+          "price": 3350000,
+          "total": 6700000
+        },
+        {
+          "id": "ITEM000269",
+          "name": "Bàn trà",
+          "quantity": 4,
+          "price": 1800000,
+          "total": 7200000
+        }
+      ],
+      "total": 49900000
+    },
+    {
+      "id": "HD000090",
+      "createdAt": "2026-08-10T01:00:00.000Z",
+      "updatedAt": "2026-08-10T01:00:00.000Z",
+      "note": "Nguyễn Đức Anh",
+      "items": [
+        {
+          "id": "ITEM000270",
+          "name": "Bàn làm việc",
+          "quantity": 1,
+          "price": 1900000,
+          "total": 1900000
+        }
+      ],
+      "total": 1900000
+    },
+    {
+      "id": "HD000091",
+      "createdAt": "2026-08-12T03:10:00.000Z",
+      "updatedAt": "2026-08-12T03:10:00.000Z",
+      "note": "Công ty Minh Phát",
+      "items": [
+        {
+          "id": "ITEM000271",
+          "name": "Bàn họp",
+          "quantity": 4,
+          "price": 4650000,
+          "total": 18600000
+        },
+        {
+          "id": "ITEM000272",
+          "name": "Ghế ăn",
+          "quantity": 6,
+          "price": 450000,
+          "total": 2700000
+        },
+        {
+          "id": "ITEM000273",
+          "name": "Tủ bếp",
+          "quantity": 8,
+          "price": 5550000,
+          "total": 44400000
+        }
+      ],
+      "total": 65700000
+    },
+    {
+      "id": "HD000092",
+      "createdAt": "2026-08-15T05:20:00.000Z",
+      "updatedAt": "2026-08-15T05:20:00.000Z",
+      "note": "Công ty Đại Việt",
+      "items": [
+        {
+          "id": "ITEM000274",
+          "name": "Tủ quần áo",
+          "quantity": 7,
+          "price": 5500000,
+          "total": 38500000
+        },
+        {
+          "id": "ITEM000275",
+          "name": "Kệ tivi",
+          "quantity": 9,
+          "price": 2250000,
+          "total": 20250000
+        },
+        {
+          "id": "ITEM000276",
+          "name": "Kệ sách",
+          "quantity": 1,
+          "price": 950000,
+          "total": 950000
+        },
+        {
+          "id": "ITEM000277",
+          "name": "Bàn họp",
+          "quantity": 3,
+          "price": 4650000,
+          "total": 13950000
+        },
+        {
+          "id": "ITEM000278",
+          "name": "Ghế ăn",
+          "quantity": 5,
+          "price": 450000,
+          "total": 2250000
+        }
+      ],
+      "total": 75900000
+    },
+    {
+      "id": "HD000093",
+      "createdAt": "2026-08-17T07:30:00.000Z",
+      "updatedAt": "2026-08-17T07:30:00.000Z",
+      "note": "Nguyễn Đức Anh",
+      "items": [
+        {
+          "id": "ITEM000279",
+          "name": "Giường ngủ",
+          "quantity": 10,
+          "price": 7550000,
+          "total": 75500000
+        },
+        {
+          "id": "ITEM000280",
+          "name": "Bàn học",
+          "quantity": 2,
+          "price": 1600000,
+          "total": 3200000
+        }
+      ],
+      "total": 78700000
+    },
+    {
+      "id": "HD000094",
+      "createdAt": "2026-08-20T09:40:00.000Z",
+      "updatedAt": "2026-08-20T09:40:00.000Z",
+      "note": "Công ty Minh Phát",
+      "items": [
+        {
+          "id": "ITEM000281",
+          "name": "Bàn trà",
+          "quantity": 3,
+          "price": 1900000,
+          "total": 5700000
+        },
+        {
+          "id": "ITEM000282",
+          "name": "Tủ giày",
+          "quantity": 5,
+          "price": 2350000,
+          "total": 11750000
+        },
+        {
+          "id": "ITEM000283",
+          "name": "Ghế họp",
+          "quantity": 7,
+          "price": 650000,
+          "total": 4550000
+        },
+        {
+          "id": "ITEM000284",
+          "name": "Giường ngủ",
+          "quantity": 9,
+          "price": 7550000,
+          "total": 67950000
+        }
+      ],
+      "total": 89950000
+    },
+    {
+      "id": "HD000095",
+      "createdAt": "2026-08-22T01:50:00.000Z",
+      "updatedAt": "2026-08-22T01:50:00.000Z",
+      "note": "Cửa hàng Minh Anh",
+      "items": [
+        {
+          "id": "ITEM000285",
+          "name": "Ghế xoay",
+          "quantity": 6,
+          "price": 1350000,
+          "total": 8100000
+        }
+      ],
+      "total": 8100000
+    },
+    {
+      "id": "HD000096",
+      "createdAt": "2026-08-25T03:00:00.000Z",
+      "updatedAt": "2026-08-25T03:00:00.000Z",
+      "note": "Trần Thị Hương",
+      "items": [
+        {
+          "id": "ITEM000286",
+          "name": "Bàn làm việc",
+          "quantity": 9,
+          "price": 1800000,
+          "total": 16200000
+        },
+        {
+          "id": "ITEM000287",
+          "name": "Kệ trang trí",
+          "quantity": 1,
+          "price": 1250000,
+          "total": 1250000
+        },
+        {
+          "id": "ITEM000288",
+          "name": "Tủ đầu giường",
+          "quantity": 3,
+          "price": 1600000,
+          "total": 4800000
+        }
+      ],
+      "total": 22250000
+    },
+    {
+      "id": "HD000097",
+      "createdAt": "2026-08-27T05:10:00.000Z",
+      "updatedAt": "2026-08-27T05:10:00.000Z",
+      "note": "Nguyễn Thị Hạnh",
+      "items": [
+        {
+          "id": "ITEM000289",
+          "name": "Bàn họp",
+          "quantity": 2,
+          "price": 4550000,
+          "total": 9100000
+        },
+        {
+          "id": "ITEM000290",
+          "name": "Ghế ăn",
+          "quantity": 4,
+          "price": 550000,
+          "total": 2200000
+        },
+        {
+          "id": "ITEM000291",
+          "name": "Tủ bếp",
+          "quantity": 6,
+          "price": 5650000,
+          "total": 33900000
+        },
+        {
+          "id": "ITEM000292",
+          "name": "Bàn làm việc",
+          "quantity": 8,
+          "price": 1800000,
+          "total": 14400000
+        },
+        {
+          "id": "ITEM000293",
+          "name": "Kệ trang trí",
+          "quantity": 10,
+          "price": 1250000,
+          "total": 12500000
+        }
+      ],
+      "total": 72100000
+    },
+    {
+      "id": "HD000098",
+      "createdAt": "2026-08-30T07:20:00.000Z",
+      "updatedAt": "2026-08-30T07:20:00.000Z",
+      "note": "Cửa hàng Minh Anh",
+      "items": [
+        {
+          "id": "ITEM000294",
+          "name": "Tủ quần áo",
+          "quantity": 5,
+          "price": 5600000,
+          "total": 28000000
+        },
+        {
+          "id": "ITEM000295",
+          "name": "Kệ tivi",
+          "quantity": 7,
+          "price": 2350000,
+          "total": 16450000
+        }
+      ],
+      "total": 44450000
+    },
+    {
+      "id": "HD000099",
+      "createdAt": "2026-09-01T09:30:00.000Z",
+      "updatedAt": "2026-09-01T09:30:00.000Z",
+      "note": "Trần Thị Hương",
+      "items": [
+        {
+          "id": "ITEM000296",
+          "name": "Giường ngủ",
+          "quantity": 8,
+          "price": 7650000,
+          "total": 61200000
+        },
+        {
+          "id": "ITEM000297",
+          "name": "Bàn học",
+          "quantity": 10,
+          "price": 1500000,
+          "total": 15000000
+        },
+        {
+          "id": "ITEM000298",
+          "name": "Ghế văn phòng",
+          "quantity": 2,
+          "price": 900000,
+          "total": 1800000
+        },
+        {
+          "id": "ITEM000299",
+          "name": "Tủ quần áo",
+          "quantity": 4,
+          "price": 5600000,
+          "total": 22400000
+        }
+      ],
+      "total": 100400000
+    },
+    {
+      "id": "HD000100",
+      "createdAt": "2026-09-04T01:40:00.000Z",
+      "updatedAt": "2026-09-04T01:40:00.000Z",
+      "note": "Hoàng Văn Tuấn",
+      "items": [
+        {
+          "id": "ITEM000300",
+          "name": "Bàn trà",
+          "quantity": 1,
+          "price": 1800000,
+          "total": 1800000
+        }
+      ],
+      "total": 1800000
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD1788486059481nai7",
+      "userId": "USR000001",
+      "action": "auth.setup",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:40:59.481Z"
+    },
+    {
+      "id": "AUD17884862354183lko",
+      "userId": "USR000001",
+      "action": "user.create",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:43:55.418Z"
+    },
+    {
+      "id": "AUD17884862443334eg4",
+      "userId": "USR000001",
+      "action": "auth.logout",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:44:04.333Z"
+    },
+    {
+      "id": "AUD1788486255788ahp1",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:44:15.788Z"
+    },
+    {
+      "id": "AUD1788486276309hp2a",
+      "userId": "USR000002",
+      "action": "auth.logout",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:44:36.309Z"
+    },
+    {
+      "id": "AUD1788486283891gedf",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:44:43.891Z"
+    },
+    {
+      "id": "AUD17884863140907sst",
+      "userId": "USR000001",
+      "action": "role.update",
+      "entityId": "ROLE_USER",
+      "createdAt": "2026-09-04T01:45:14.090Z"
+    },
+    {
+      "id": "AUD1788486317149zjzh",
+      "userId": "USR000001",
+      "action": "auth.logout",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:45:17.149Z"
+    },
+    {
+      "id": "AUD17884863259051eiq",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:45:25.905Z"
+    },
+    {
+      "id": "AUD1788486336348nv02",
+      "userId": "USR000002",
+      "action": "auth.logout",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:45:36.348Z"
+    },
+    {
+      "id": "AUD1788486344337r9cc",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:45:44.337Z"
+    },
+    {
+      "id": "AUD1788486385194mg4s",
+      "userId": "USR000001",
+      "action": "role.update",
+      "entityId": "ROLE_USER",
+      "createdAt": "2026-09-04T01:46:25.194Z"
+    },
+    {
+      "id": "AUD1788486388190uz74",
+      "userId": "USR000001",
+      "action": "auth.logout",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:46:28.190Z"
+    },
+    {
+      "id": "AUD1788486396590muy8",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:46:36.590Z"
+    },
+    {
+      "id": "AUD1788486409068gs6f",
+      "userId": "USR000002",
+      "action": "auth.logout",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T01:46:49.068Z"
+    },
+    {
+      "id": "AUD1788486419414keaz",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T01:46:59.414Z"
+    },
+    {
+      "id": "AUD1788487167295ndkp",
+      "userId": "USR000001",
+      "action": "invoice.update",
+      "entityId": "HD000001",
+      "createdAt": "2026-09-04T01:59:27.295Z"
+    },
+    {
+      "id": "AUD1788487185479og0l",
+      "userId": "USR000001",
+      "action": "invoice.create",
+      "entityId": "HD000002",
+      "createdAt": "2026-09-04T01:59:45.479Z"
+    },
+    {
+      "id": "AUD1788487226692k387",
+      "userId": "USR000001",
+      "action": "auth.logout",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T02:00:26.692Z"
+    },
+    {
+      "id": "AUD1788487240825raz9",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T02:00:40.825Z"
+    },
+    {
+      "id": "AUD1788488027971o11m",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T02:13:47.971Z"
+    },
+    {
+      "id": "AUD1788489330395ghoy",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T02:35:30.395Z"
+    },
+    {
+      "id": "AUD17884893880871l5y",
+      "userId": "USR000001",
+      "action": "user.lock",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T02:36:28.087Z"
+    },
+    {
+      "id": "AUD1788489396129fby2",
+      "userId": "USR000001",
+      "action": "user.unlock",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T02:36:36.129Z"
+    },
+    {
+      "id": "AUD1788490735274wo29",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T02:58:55.274Z"
+    },
+    {
+      "id": "AUD1788490865068tdy3",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T03:01:05.068Z"
+    },
+    {
+      "id": "AUD17884912037761mtl",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:06:43.776Z"
+    },
+    {
+      "id": "AUD1788491459917ws75",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:10:59.917Z"
+    },
+    {
+      "id": "AUD17884916393516h5d",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:13:59.351Z"
+    },
+    {
+      "id": "AUD1788491654660h5ua",
+      "userId": "USR000002",
+      "action": "invoice.create",
+      "entityId": "HD000003",
+      "createdAt": "2026-09-04T03:14:14.660Z"
+    },
+    {
+      "id": "AUD1788491792138tz1m",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:16:32.138Z"
+    },
+    {
+      "id": "AUD1788491818115a6pj",
+      "userId": "USR000002",
+      "action": "invoice.create",
+      "entityId": "HD000004",
+      "createdAt": "2026-09-04T03:16:58.115Z"
+    },
+    {
+      "id": "AUD1788491852540vzbt",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:17:32.540Z"
+    },
+    {
+      "id": "AUD17884918640365wbz",
+      "userId": "USR000002",
+      "action": "invoice.create",
+      "entityId": "HD000005",
+      "createdAt": "2026-09-04T03:17:44.036Z"
+    },
+    {
+      "id": "AUD1788492111315jxjs",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:21:51.315Z"
+    },
+    {
+      "id": "AUD17884922125207uaw",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:23:32.520Z"
+    },
+    {
+      "id": "AUD178849291058119je",
+      "userId": "USR000002",
+      "action": "auth.login",
+      "entityId": "USR000002",
+      "createdAt": "2026-09-04T03:35:10.581Z"
+    },
+    {
+      "id": "AUD1788492919840t9l5",
+      "userId": "USR000002",
+      "action": "invoice.create",
+      "entityId": "HD000006",
+      "createdAt": "2026-09-04T03:35:19.840Z"
+    },
+    {
+      "id": "AUD1788493537209m9mx",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T03:45:37.209Z"
+    },
+    {
+      "id": "AUD1788494291590pfzi",
+      "userId": "USR000001",
+      "action": "auth.login",
+      "entityId": "USR000001",
+      "createdAt": "2026-09-04T03:58:11.590Z"
+    }
+  ]
+}

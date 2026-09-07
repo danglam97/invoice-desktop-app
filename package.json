@@ -1,0 +1,53 @@
+{
+  "name": "invoice-desktop-app",
+  "version": "2.1.0",
+  "description": "Ứng dụng desktop quản lý hóa đơn chạy hoàn toàn offline",
+  "main": "main-v2.js",
+  "author": "Local",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "check": "node --check main-v2.js && node --check preload-v2.js && node --check services/data-store.js && node --check services/security-service.js && node --check services/revenue-export-service.js && node --check src/shared/revenue-report.mjs && node --check src/js/app-v2.js && node --check src/js/invoice-template.js && node --check src/js/print.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.local.hoadon",
+    "productName": "Quản Lý Hóa Đơn",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main-v2.js",
+      "preload-v2.js",
+      "services/**/*",
+      "src/**/*",
+      "package.json",
+      "data/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/assets/logo.png",
+      "artifactName": "Quản Lý Hóa Đơn Setup ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quản Lý Hóa Đơn"
+    }
+  }
+}

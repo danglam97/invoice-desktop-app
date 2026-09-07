@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Hóa Đơn</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/v2.css"><link rel="stylesheet" href="css/pagination.css"><link rel="stylesheet" href="css/invoice-document.css"><link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div id="auth-root"></div>
+  <div id="app-shell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+  <img class="brand-mark" src="./assets/logo.png" alt="Logo">
+  <strong>QUẢN LÝ HÓA ĐƠN</strong>
+  </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-user" id="sidebar-user"></div>
+  </aside>
+  <main class="main">
+    <header><div><h1 id="page-title">Tổng quan</h1><p id="page-subtitle">Theo dõi hoạt động kinh doanh của bạn</p></div><button class="user-header" id="user-menu"></button></header>
+    <section id="dashboard-page" class="page active"></section>
+    <section id="invoice-page" class="page"></section>
+    <section id="history-page" class="page"></section>
+    <section id="revenue-page" class="page"></section>
+    <section id="backup-page" class="page"></section>
+    <section id="users-page" class="page"></section>
+    <section id="roles-page" class="page"></section>
+    <section id="settings-page" class="page"></section>
+  </main>
+  </div>
+  <div id="modal-root"></div><div id="toast-root" class="toast-root"></div>
+  <script src="shared/permissions.js"></script>
+  <script src="shared/pagination.js"></script>
+  <script type="module" src="js/app-v2.js"></script>
+</body>
+</html>

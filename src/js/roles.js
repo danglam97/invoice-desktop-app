@@ -1,0 +1,15 @@
+import { can, groups } from './permissions.js';
+import { escapeHtml, formatDate } from './utils.js';
+
+export function renderRoles(container, roles) { container.innerHTML = `<div class="card"><div class="section-title"><h2>${roles.length} vai trò</h2>${can('role.create') ? '<button class="btn btn-primary" id="create-role">＋ Thêm vai trò</button>' : ''}</div><div class="table-scroll"><table><thead><tr><th>Tên vai trò</th><th>Người dùng</th><th>Số quyền</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody>${roles.map((role) => `<tr><td><b>${escapeHtml(role.label)}</b><br><span class="muted">${escapeHtml(role.description || role.name)}</span></td><td>${role.userCount}</td><td>${role.name === 'super_admin' ? 'Tất cả' : role.permissions.length}</td><td>${formatDate(role.createdAt)}</td><td><div class="actions"><button class="btn btn-sm" data-role-view="${role.id}">Xem</button>${can('role.update') && role.name !== 'super_admin' ? `<button class="btn btn-sm" data-role-edit="${role.id}">Sửa</button>` : ''}${can('role.delete') && !role.isSystem ? `<button class="btn btn-danger btn-sm" data-role-delete="${role.id}">Xóa</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div></div>`; }
+export function roleForm(role, readonly = false) { const selected = new Set(role?.permissions || []); return `<div class="form-stack"><div class="field"><label>TÊN VAI TRÒ</label><input class="input" id="role-label" value="${escapeHtml(role?.label || '')}" ${readonly ? 'disabled' : ''}></div><div class="field"><label>MÔ TẢ</label><textarea id="role-description" ${readonly ? 'disabled' : ''}>${escapeHtml(role?.description || '')}</textarea></div>${readonly && role?.name === 'super_admin' ? '<div class="notice">Super Admin có toàn bộ quyền hệ thống.</div>' : `<div class="permission-toolbar"><button class="btn btn-sm" type="button" id="select-all">Chọn tất cả</button><button class="btn btn-sm" type="button" id="clear-all">Bỏ chọn tất cả</button></div><div class="permission-groups">${groups().map((group) => `<section class="permission-group"><div class="permission-group-head"><b>${group.label.toUpperCase()}</b>${readonly ? '' : `<button type="button" class="link-btn" data-select-group="${group.key}">Chọn nhóm</button>`}</div>${group.items.map(([key, label]) => `<label><input type="checkbox" data-permission="${key}" data-group="${group.key}" ${selected.has(key) ? 'checked' : ''} ${readonly ? 'disabled' : ''}> ${label}</label>`).join('')}</section>`).join('')}</div>`}</div>`; }
+export function readRoleForm(root) { return { label: root.querySelector('#role-label').value.trim(), description: root.querySelector('#role-description').value.trim(), permissions: [...root.querySelectorAll('[data-permission]:checked')].map((input) => input.dataset.permission) }; }
+export function validateRoleForm(root) {
+  root.querySelectorAll('.invalid').forEach((field) => field.classList.remove('invalid'));
+  const labelField = root.querySelector('#role-label'), input = readRoleForm(root);
+  if (!input.label) {
+    labelField.classList.add('invalid');
+    return { ok: false, message: 'Vui lòng nhập tên vai trò.' };
+  }
+  return { ok: true, input };
+}

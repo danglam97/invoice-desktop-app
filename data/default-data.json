@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "demoInitialized": true,
+  "settings": {
+    "allowRegistration": false,
+    "invoiceInfo": {
+      "businessName": "",
+      "subtitle": "",
+      "address": "",
+      "phone1": "",
+      "phone2": "",
+      "bankAccount": "",
+      "bankName": "",
+      "accountHolder": ""
+    }
+  },
+  "users": [],
+  "roles": [],
+  "invoices": [],
+  "auditLogs": []
+}
