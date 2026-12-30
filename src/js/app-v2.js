@@ -96,12 +96,10 @@ function renderNavigation() {
     .filter((item) => can(item[3]))
     .map(
       ([key, icon, label]) =>
-        `<button class="nav-item ${page === key ? "active" : ""}" data-page="${key}"><span>${icon}</span><b>${label}</b></button>`,
+        `<button class="nav-item ${page === key ? "active" : ""}" data-page="${key}"${page === key ? ' aria-current="page"' : ""}><span aria-hidden="true">${icon}</span><b>${label}</b></button>`,
     )
     .join("");
   const user = session.user;
-  document.querySelector("#sidebar-user").innerHTML =
-    `<span class="avatar">${escapeHtml(user.fullName.slice(0, 1).toUpperCase())}</span><div><b>${escapeHtml(user.fullName)}</b><small>${escapeHtml(user.role.label)}</small></div>`;
   document.querySelector("#user-menu").innerHTML =
     `<span class="avatar">${escapeHtml(user.fullName.slice(0, 1).toUpperCase())}</span><span><b>${escapeHtml(user.fullName)}</b><small>${escapeHtml(user.role.label)}</small></span><i>⌄</i>`;
 }
@@ -237,11 +235,7 @@ async function render(editInvoice = null) {
 }
 async function renderSettings(container) {
   const path = await window.electronAPI.getDataPath();
-  const info = data.settings.invoiceInfo || {};
-  const disabled = can("settings.update") ? "" : " disabled";
-  const field = (name, label) => `<div class="field"><label>${label}</label><input class="input" name="${name}" value="${escapeHtml(info[name] || "")}"${disabled}></div>`;
   container.innerHTML = `<div class="card settings-list"><div class="setting-row"><div><b>Cho phép đăng ký</b><p>Hiển thị chức năng tự đăng ký tài khoản Nhân viên.</p></div>${can("settings.registration") ? `<label class="switch"><input type="checkbox" id="allow-registration" ${data.settings.allowRegistration ? "checked" : ""}><span></span></label>` : `<b>${data.settings.allowRegistration ? "Bật" : "Tắt"}</b>`}</div><div class="setting-row"><div><b>Vị trí dữ liệu</b><p class="path">${escapeHtml(path)}</p></div></div></div>
-    <div class="card settings-list invoice-info-settings"><div class="section-title"><div><h2>Thông tin cửa hàng trên hóa đơn</h2><p>Các trường để trống sẽ không xuất hiện khi xem và in hóa đơn.</p></div></div><div id="invoice-info-form" class="invoice-info-form">${field("businessName", "TÊN CỬA HÀNG")}${field("subtitle", "DÒNG GIỚI THIỆU")}${field("address", "ĐỊA CHỈ")}${field("phone1", "ĐIỆN THOẠI 1")}${field("phone2", "ĐIỆN THOẠI 2")}${field("bankAccount", "SỐ TÀI KHOẢN")}${field("bankName", "NGÂN HÀNG")}${field("accountHolder", "CHỦ TÀI KHOẢN")}</div>${can("settings.update") ? '<div class="settings-form-actions"><button class="btn btn-primary" id="save-invoice-info">Lưu thông tin hóa đơn</button></div>' : ""}</div>
     ${can("settings.update") ? '<div class="card settings-list"><div class="setting-row"><div><b>Dữ liệu mẫu</b><p>Xóa các hóa đơn mẫu được tạo ở lần chạy đầu.</p></div><button class="btn btn-danger" id="remove-demo">Xóa dữ liệu mẫu</button></div></div>' : ""}`;
 }
 function go(next, edit = null) {
@@ -249,16 +243,16 @@ function go(next, edit = null) {
   return render(edit);
 }
 async function showInvoice(id) {
-  const { invoice, settings } = await window.electronAPI.getInvoice(id);
+  const { invoice } = await window.electronAPI.getInvoice(id);
   modal({
     title: `Xem hóa đơn ${invoice.id}`,
     large: true,
-    body: `<div class="invoice-preview-stage"><div class="invoice-paper">${buildInvoiceTemplate(invoice, settings)}</div></div>`,
+    body: `<div class="invoice-preview-stage"><div class="invoice-paper">${buildInvoiceTemplate(invoice)}</div></div>`,
     actions: `<button class="btn" data-close>Đóng</button>${can("invoice.print") ? '<button class="btn btn-primary" id="modal-print">In hóa đơn</button><button class="btn btn-primary" id="modal-copy-image">Sao chép hóa đơn</button>' : ""}`,
     onOpen(root) {
       root.querySelector("#modal-print")?.addEventListener("click", async () => {
         try {
-          await window.electronAPI.printInvoice({ invoice, settings });
+          await window.electronAPI.printInvoice(invoice);
         } catch (error) {
           toast(errorMessage(error), "error");
         }
@@ -374,7 +368,7 @@ function showRoleForm(role = null, readonly = false) {
       : role
         ? "Sửa vai trò"
         : "Thêm vai trò",
-    body: roleForm(role, readonly),
+    body: `<div class="role-editor">${roleForm(role, readonly)}</div>`,
     actions: readonly
       ? '<button class="btn" data-close>Đóng</button>'
       : '<button class="btn" data-close>Hủy</button><button class="btn btn-primary" id="save-role">Lưu</button>',
@@ -597,18 +591,6 @@ document.addEventListener("click", async (event) => {
     }
     if (event.target.id === "reset-invoice")
       return renderInvoiceEditor(document.querySelector("#invoice-page"));
-    if (event.target.id === "save-invoice-info") {
-      const form = document.querySelector("#invoice-info-form");
-      const invoiceInfo = Object.fromEntries(
-        [...form.querySelectorAll("[name]")].map((input) => [
-          input.name,
-          input.value.trim(),
-        ]),
-      );
-      data = await window.electronAPI.updateInvoiceInfo(invoiceInfo);
-      toast("Cập nhật thông tin hóa đơn thành công");
-      return render();
-    }
     if (event.target.id === "print-current") {
       const invoicePage = document.querySelector("#invoice-page");
       const invoiceId = invoicePage.querySelector("#invoice-id")?.value;

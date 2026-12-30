@@ -1,13 +1,13 @@
 import { buildInvoiceTemplate } from "./invoice-template.js";
 
-window.electronAPI.onPrintPayload(async ({ invoice, settings }) => {
+window.electronAPI.onPrintPayload(async ({ invoice }) => {
   const captureMode = new URLSearchParams(window.location.search).get("mode") === "capture";
   document.body.classList.toggle("invoice-capture-page", captureMode);
-  document.querySelector("#print").innerHTML = buildInvoiceTemplate(
-    invoice,
-    settings,
-  );
-  await document.fonts.ready;
+  document.querySelector("#print").innerHTML = buildInvoiceTemplate(invoice);
+  await Promise.all([
+    document.fonts.ready,
+    ...Array.from(document.querySelectorAll("#print img"), (image) => image.decode().catch(() => {})),
+  ]);
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   const target = captureMode
     ? document.querySelector(".invoice-document")

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản Lý Hóa Đơn</title>
-  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/v2.css"><link rel="stylesheet" href="css/pagination.css"><link rel="stylesheet" href="css/invoice-document.css"><link rel="stylesheet" href="css/print.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/v2.css"><link rel="stylesheet" href="css/pagination.css"><link rel="stylesheet" href="css/invoice-document.css"><link rel="stylesheet" href="css/workspace.css"><link rel="stylesheet" href="css/print.css">
 </head>
 <body>
   <div id="auth-root"></div>
   <div id="app-shell" class="app-shell hidden">
   <aside class="sidebar">
     <div class="brand">
-  <img class="brand-mark" src="./assets/logo.png" alt="Logo">
-  <strong>QUẢN LÝ HÓA ĐƠN</strong>
-  </div>
-    <nav id="nav"></nav>
-    <div class="sidebar-user" id="sidebar-user"></div>
+      <img class="brand-mark store-logo" src="assets/thanh-hang.png" alt="">
+      <div class="brand-name"><strong>Thanh Hằng</strong><small>Quản lý hóa đơn</small></div>
+    </div>
+    <button class="user-header" id="user-menu" aria-label="Tài khoản"></button>
+    <nav id="nav" aria-label="Điều hướng chính"></nav>
   </aside>
   <main class="main">
-    <header><div><h1 id="page-title">Tổng quan</h1><p id="page-subtitle">Theo dõi hoạt động kinh doanh của bạn</p></div><button class="user-header" id="user-menu"></button></header>
+    <header><div><h1 id="page-title">Tổng quan</h1><p id="page-subtitle">Theo dõi hoạt động kinh doanh của bạn</p></div></header>
     <section id="dashboard-page" class="page active"></section>
     <section id="invoice-page" class="page"></section>
     <section id="history-page" class="page"></section>

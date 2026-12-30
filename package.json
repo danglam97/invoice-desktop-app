@@ -39,7 +39,7 @@
       "target": [
         "nsis"
       ],
-      "icon": "src/assets/logo.png",
+      "icon": "src/assets/thanh-hang.png",
       "artifactName": "Quản Lý Hóa Đơn Setup ${version}.${ext}"
     },
     "nsis": {

@@ -1,0 +1,174 @@
+.app-shell {
+  --workspace-plum: #402036;
+  --workspace-gold: #ffdf83;
+  background: #fcf8f5;
+}
+
+.sidebar {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px 20px;
+  width: auto;
+  padding: 16px clamp(16px, 3vw, 42px) 0;
+  border: 0;
+  background: radial-gradient(ellipse at top left, #743353, var(--workspace-plum) 64%);
+  color: white;
+}
+
+.sidebar .brand { justify-content: flex-start; padding: 0; min-width: 0; }
+.sidebar .brand-mark { width: 68px; height: 68px; flex-shrink: 0; box-shadow: 0 0 0 3px #ffffff30; }
+.sidebar .brand-name { display: grid; }
+.sidebar .brand-name strong { color: #fff; }
+.sidebar .brand-name small { color: #f4cfdf; }
+
+
+.sidebar nav {
+  display: flex;
+  grid-column: 1 / -1;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 6px 0;
+  border-top: 1px solid #ffffff32;
+  scrollbar-width: thin;
+  scrollbar-color: #df91b5 transparent;
+}
+
+.sidebar .nav-item {
+  flex: none;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  color: #fff3f8;
+  white-space: nowrap;
+}
+
+.sidebar .nav-item b { display: inline; }
+.sidebar .nav-item span { width: auto; font-size: 16px; }
+.sidebar .nav-item:hover { background: #65334f; }
+.sidebar .nav-item.active {
+  background: var(--workspace-gold);
+  color: var(--workspace-plum);
+  box-shadow: none;
+}
+
+.main {
+  margin: 0 auto;
+  width: min(100%, 1500px);
+  padding: 24px clamp(16px, 3vw, 42px) 36px;
+  min-height: 0;
+}
+
+.main > header {
+  height: auto;
+  min-height: 70px;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  border: 1px solid #eed9e1;
+  border-radius: 18px;
+  background: linear-gradient(108deg, #fff, #fff0f5 72%, #fff3d5);
+}
+
+#page-title { color: var(--workspace-plum); font-size: clamp(24px, 3vw, 34px); }
+.user-header { border-radius: 14px; flex-shrink: 0; }
+.sidebar .user-header { background: #ffffff14; color: #fff; border-color: #ffffff35; }
+.sidebar .user-header small, .sidebar .user-header i { color: #f4cfdf; }
+.main .card { border-radius: 16px; padding: clamp(14px, 2vw, 24px); box-shadow: 0 9px 24px #4520340b; }
+.main .btn { border-radius: 12px; }
+.main .stat-card { border-top: 4px solid var(--brand); }
+.main .stat-card:nth-child(even) { border-top-color: #e5ad2a; }
+.main .stat-icon { border-radius: 50%; }
+.main .table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.main .table-scroll thead { background: #faedf3; }
+.main .table-scroll th { color: #6a3e55; font-weight: 700; }
+.main .table-scroll tbody tr:nth-child(even) { background: #fffafc; }
+.main .table-scroll tbody tr:hover { background: #fff1f7; }
+.main .table-scroll th:first-child, .main .table-scroll td:first-child { padding-inline-start: 14px; }
+.main .table-scroll th:last-child, .main .table-scroll td:last-child { padding-inline-end: 14px; }
+.main .field { min-width: 0; }
+.main .filters, .main .management-filters, .main .form-header { gap: 12px; }
+.main .form-card { max-width: none; }
+.main .invoice-form-header { gap: 16px; }
+.main .total-row { margin-top: 14px; padding: 14px; background: #fff0f6; border-radius: 12px; }
+.main .stat-card { min-width: 0; }
+.main .stat-label { min-height: 22px; }
+.main .stat-card:has(.stat-icon) .stat-label { padding-right: 42px; }
+.main .stat-value { font-size: clamp(19px, 2vw, 26px); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.main .backup-grid, .main .settings-list { max-width: none; }
+.main .settings-list + .settings-list { margin-top: 14px; }
+.main .revenue-chart-scroll { border-radius: 12px; }
+.auth-screen { background: radial-gradient(ellipse at top left, #f9d2e5, transparent 60%), radial-gradient(ellipse at bottom right, #ffebb8, #fbf6f1 65%); }
+.auth-card { width: min(460px, 100%); border-top: 5px solid var(--brand); border-radius: 22px; box-shadow: 0 20px 66px #59284225; }
+.auth-card .input { background: #fffafd; }
+.auth-card h1 { color: #402036; }
+.auth-submit { border-radius: 12px; }
+.modal-backdrop { background: #32142288; }
+.modal { border-radius: 18px; }
+.modal-head { color: #402036; background: #fff4f8; }
+
+.role-workspace { display: grid; gap: 18px; }
+.role-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.role-toolbar .field { flex: 0 1 360px; }
+.role-toolbar .btn { min-height: 40px; }
+.role-toolbar #create-role { margin-inline-start: auto; }
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  border-top: 4px solid var(--brand);
+  overflow-wrap: anywhere;
+}
+
+.role-card-admin { border-top-color: #e5ad2a; }
+.role-card h2 { margin: 0 0 5px; font-size: 21px; }
+.role-card p { margin: 0; }
+.role-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: auto 0 0;
+}
+
+.role-metrics div { padding: 10px 12px; border-radius: 12px; background: #fff2e6; }
+.role-metrics dt { color: var(--muted); font-size: 12px; }
+.role-metrics dd { margin: 4px 0 0; color: var(--workspace-plum); font-weight: 750; font-size: 18px; }
+.role-card-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.role-card-footer .muted { font-size: 12px; }
+.role-workspace .pagination { padding-inline: 4px; }
+
+@media (max-width: 1150px) {
+  .main .revenue-range-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .main > header { padding: 16px; }
+  .main .backup-grid, .main .revenue-range-filters { grid-template-columns: 1fr; }
+  .main .form-actions { gap: 10px; flex-wrap: wrap; }
+  .main .right-actions { flex-wrap: wrap; }
+  .role-toolbar #create-role { margin-inline-start: 0; }
+}
+
+@media print {
+  .main { padding: 0; }
+}
+
+.modal:has(.role-editor) { border-radius: 20px; }
+.modal:has(.role-editor) .modal-head { background: #fff2e6; color: #402036; }
+.role-editor .permission-group { border-radius: 14px; background: #fff9f4; }
+.role-editor .permission-group-head { color: #402036; }
