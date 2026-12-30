@@ -7,7 +7,11 @@ window.electronAPI.onPrintPayload(async ({ invoice, settings }) => {
     invoice,
     settings,
   );
-  await document.fonts.ready;
+  const images = document.querySelectorAll("#print img");
+  await Promise.all([
+    document.fonts.ready,
+    ...Array.from(images, (image) => image.decode().catch(() => {})),
+  ]);
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   const target = captureMode
     ? document.querySelector(".invoice-document")

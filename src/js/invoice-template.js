@@ -26,7 +26,6 @@ export function buildInvoiceTemplate(invoice, settings = {}) {
   const info = Object.fromEntries(
     [
       "businessName",
-      "subtitle",
       "address",
       "phone1",
       "phone2",
@@ -39,24 +38,15 @@ export function buildInvoiceTemplate(invoice, settings = {}) {
     .map((value) => String(value || "").trim())
     .filter(Boolean)
     .join(" - ");
-  const hasStoreInfo = [
-    info.businessName,
-    info.subtitle,
-    info.address,
-    phones,
-    info.bankAccount,
-    info.bankName,
-    info.accountHolder,
-  ].some((value) => String(value || "").trim());
   const customerName = String(invoice.customerName || invoice.note || "").trim() || "-";
   const customerPhone = String(invoice.customerPhone || invoice.phone || "").trim() || "-";
 
   return `<article class="invoice-document">
-    ${hasStoreInfo ? `<header class="invoice-header${info.subtitle ? "" : " invoice-header-single"}">
+    <header class="invoice-header">
       <div class="invoice-brand">
         <div class="invoice-brand-heading">
-          <span class="invoice-brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 20h32l-3 32H19l-3-32Z"/><path d="M23 22c0-9 18-9 18 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="27" cy="35" r="2.5"/><circle cx="39" cy="35" r="2.5"/><path d="M27 43c3 3 7 3 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
-          ${info.businessName ? `<div><h1>${escapeHtml(info.businessName)}</h1><span class="invoice-brand-rule"></span></div>` : ""}
+          <img class="invoice-brand-mark store-logo" src="./assets/huyen-the.png" alt="">
+          <div><h1>${escapeHtml(info.businessName || "Tổng kho đồ chơi Huyền Thế")}</h1><span class="invoice-brand-rule"></span></div>
         </div>
         <div class="invoice-store-info">
           ${infoLine("location", "ĐC", info.address)}
@@ -66,12 +56,10 @@ export function buildInvoiceTemplate(invoice, settings = {}) {
           ${infoLine("user", "CTK", info.accountHolder)}
         </div>
       </div>
-      ${info.subtitle ? `<div class="invoice-slogan"><span class="invoice-spark">✦</span><div>“${escapeHtml(info.subtitle)}”</div><span class="invoice-slogan-rule"></span></div>` : ""}
-    </header>` : ""}
+      <img class="invoice-payment-qr" src="./assets/huyen-the-payment-qr.png" alt="Mã QR thanh toán Techcombank">
+    </header>
     <section class="invoice-title-block">
-      <div class="invoice-title-ornament"><span></span><i>◆</i><span></span></div>
       <h2 class="invoice-title">HÓA ĐƠN BÁN HÀNG</h2>
-      <p>Cảm ơn quý khách đã tin tưởng và ủng hộ!</p>
     </section>
     <div class="invoice-meta">
       <div class="invoice-meta-column">
@@ -92,8 +80,7 @@ export function buildInvoiceTemplate(invoice, settings = {}) {
       <div class="invoice-total-section"><span class="invoice-total-label">TỔNG CỘNG</span><strong class="invoice-total-value">${formatCurrency(invoice.total)}</strong></div>
     </section>
     <footer class="invoice-footer">
-      <div class="invoice-footer-heading"><span></span><strong>Cảm ơn quý khách!</strong><span></span></div>
-      <p>RẤT HÂN HẠNH ĐƯỢC PHỤC VỤ QUÝ KHÁCH</p>
+      <p>Cảm ơn quý khách đã mua hàng!</p>
     </footer>
   </article>`;
 }

@@ -237,11 +237,7 @@ async function render(editInvoice = null) {
 }
 async function renderSettings(container) {
   const path = await window.electronAPI.getDataPath();
-  const info = data.settings.invoiceInfo || {};
-  const disabled = can("settings.update") ? "" : " disabled";
-  const field = (name, label) => `<div class="field"><label>${label}</label><input class="input" name="${name}" value="${escapeHtml(info[name] || "")}"${disabled}></div>`;
   container.innerHTML = `<div class="card settings-list"><div class="setting-row"><div><b>Cho phép đăng ký</b><p>Hiển thị chức năng tự đăng ký tài khoản Nhân viên.</p></div>${can("settings.registration") ? `<label class="switch"><input type="checkbox" id="allow-registration" ${data.settings.allowRegistration ? "checked" : ""}><span></span></label>` : `<b>${data.settings.allowRegistration ? "Bật" : "Tắt"}</b>`}</div><div class="setting-row"><div><b>Vị trí dữ liệu</b><p class="path">${escapeHtml(path)}</p></div></div></div>
-    <div class="card settings-list invoice-info-settings"><div class="section-title"><div><h2>Thông tin cửa hàng trên hóa đơn</h2><p>Các trường để trống sẽ không xuất hiện khi xem và in hóa đơn.</p></div></div><div id="invoice-info-form" class="invoice-info-form">${field("businessName", "TÊN CỬA HÀNG")}${field("subtitle", "DÒNG GIỚI THIỆU")}${field("address", "ĐỊA CHỈ")}${field("phone1", "ĐIỆN THOẠI 1")}${field("phone2", "ĐIỆN THOẠI 2")}${field("bankAccount", "SỐ TÀI KHOẢN")}${field("bankName", "NGÂN HÀNG")}${field("accountHolder", "CHỦ TÀI KHOẢN")}</div>${can("settings.update") ? '<div class="settings-form-actions"><button class="btn btn-primary" id="save-invoice-info">Lưu thông tin hóa đơn</button></div>' : ""}</div>
     ${can("settings.update") ? '<div class="card settings-list"><div class="setting-row"><div><b>Dữ liệu mẫu</b><p>Xóa các hóa đơn mẫu được tạo ở lần chạy đầu.</p></div><button class="btn btn-danger" id="remove-demo">Xóa dữ liệu mẫu</button></div></div>' : ""}`;
 }
 function go(next, edit = null) {
@@ -597,18 +593,6 @@ document.addEventListener("click", async (event) => {
     }
     if (event.target.id === "reset-invoice")
       return renderInvoiceEditor(document.querySelector("#invoice-page"));
-    if (event.target.id === "save-invoice-info") {
-      const form = document.querySelector("#invoice-info-form");
-      const invoiceInfo = Object.fromEntries(
-        [...form.querySelectorAll("[name]")].map((input) => [
-          input.name,
-          input.value.trim(),
-        ]),
-      );
-      data = await window.electronAPI.updateInvoiceInfo(invoiceInfo);
-      toast("Cập nhật thông tin hóa đơn thành công");
-      return render();
-    }
     if (event.target.id === "print-current") {
       const invoicePage = document.querySelector("#invoice-page");
       const invoiceId = invoicePage.querySelector("#invoice-id")?.value;
